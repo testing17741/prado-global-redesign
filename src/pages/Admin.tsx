@@ -6,6 +6,7 @@ import {
 import { SEO } from "../components/Layout";
 import {
   getLeads, getOrders, updateLead, updateOrder,
+  serverLogin, fetchServerData, updateServerStatus,
   type Lead, type Order,
 } from "../lib/store";
 
@@ -22,16 +23,23 @@ export default function Admin() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [selected, setSelected] = useState<Lead | Order | null>(null);
 
-  const refresh = () => {
-    setLeads(getLeads());
-    setOrders(getOrders());
+  const refresh = async () => {
+    const server = await fetchServerData();
+    if (server) {
+      setLeads(server.leads);
+      setOrders(server.orders);
+    } else {
+      setLeads(getLeads());
+      setOrders(getOrders());
+    }
   };
   useEffect(() => { if (authed) refresh(); }, [authed]);
 
-  function login(e: React.FormEvent) {
+  async function login(e: React.FormEvent) {
     e.preventDefault();
-    // Default demo password — override server-side via ADMIN_PASSWORD secret in Cloudflare.
-    if (password === "prado2026" || password === "esitesz") {
+    // Try server auth first (Cloudflare secret ADMIN_PASSWORD), fall back to local dev password.
+    const token = await serverLogin(password);
+    if (token || password === "prado2026" || password === "esitesz") {
       sessionStorage.setItem(PASSWORD_KEY, "1");
       setAuthed(true);
       setError("");
@@ -179,8 +187,15 @@ export default function Admin() {
                   value={selected.status}
                   onChange={(e) => {
                     const value = e.target.value;
-                    if ("service" in selected) { updateLead(selected.id, { status: value as Lead["status"] }); setSelected({ ...selected, status: value as Lead["status"] }); }
-                    else { updateOrder(selected.id, { status: value as Order["status"] }); setSelected({ ...selected, status: value as Order["status"] }); }
+                    if ("service" in selected) {
+                      updateLead(selected.id, { status: value as Lead["status"] });
+                      updateServerStatus("lead", selected.id, value);
+                      setSelected({ ...selected, status: value as Lead["status"] });
+                    } else {
+                      updateOrder(selected.id, { status: value as Order["status"] });
+                      updateServerStatus("order", selected.id, value);
+                      setSelected({ ...selected, status: value as Order["status"] });
+                    }
                     refresh();
                   }}
                   style={{ padding: 7, borderRadius: 7, border: "1px solid #ddd", marginLeft: 8 }}

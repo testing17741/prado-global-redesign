@@ -103,6 +103,57 @@ export function updateOrder(id: string, patch: Partial<Order>) {
   writeLocal(db);
 }
 
+/* ---------- server admin ---------- */
+export async function serverLogin(password: string): Promise<string | null> {
+  try {
+    const res = await fetch("/api/admin/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as any;
+    sessionStorage.setItem("prado_admin_token", data.token);
+    return data.token;
+  } catch {
+    return null;
+  }
+}
+
+export function getAdminToken() {
+  return sessionStorage.getItem("prado_admin_token");
+}
+
+export async function fetchServerData(): Promise<{ leads: Lead[]; orders: Order[] } | null> {
+  const token = getAdminToken();
+  if (!token) return null;
+  try {
+    const res = await fetch("/api/admin/data", { headers: { "X-Admin-Token": token } });
+    if (!res.ok) return null;
+    const data = (await res.json()) as any;
+    // merge into local storage so local view stays in sync
+    const db = readLocal();
+    db.leads = data.leads || [];
+    db.orders = data.orders || [];
+    writeLocal(db);
+    return { leads: db.leads, orders: db.orders };
+  } catch {
+    return null;
+  }
+}
+
+export async function updateServerStatus(type: "lead" | "order", id: string, status: string) {
+  const token = getAdminToken();
+  if (!token) return;
+  try {
+    await fetch("/api/admin/data", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Admin-Token": token },
+      body: JSON.stringify({ type, id, status }),
+    });
+  } catch { /* ignore — local update still applied */ }
+}
+
 /* ---------- cart ---------- */
 export type CartItem = { id: string; name: string; unit: string; qty: number };
 const CART_KEY = "prado_cart_v1";
