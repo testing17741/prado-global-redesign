@@ -44,7 +44,7 @@ Forms and the admin panel work locally using browser storage fallback. Admin pas
 - Semantic HTML, fast static delivery on Cloudflare's global edge.
 
 ## Admin panel
-Visit `/admin` (password `prado2026` locally, change via `ADMIN_PASSWORD` secret on the server). Manage enquiries, orders, statuses, and view site settings.
+Visit `/admin` (password `prado2026` locally, change via `ADMIN_PASSWORD` secret on the server). Manage enquiries, orders, statuses, and view site settings. The **Settings** tab has an ON/OFF switch for the e-commerce enquiry cart — turning it off hides the cart sitewide and shows direct "Request Quote" buttons instead.
 
 ## Content source
 All text content was extracted from the original https://pradoglobal.in/ Canva site and is centralized in `src/data/site.ts` for easy editing.
