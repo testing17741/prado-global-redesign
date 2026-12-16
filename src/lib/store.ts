@@ -1,0 +1,118 @@
+// Simple client-side persistence layer with a server API fallback.
+// On Cloudflare Pages, /api/* functions persist data in D1.
+// Locally (Vite dev), data falls back to localStorage so the full flow is testable.
+
+export type Lead = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  company?: string;
+  service: string;
+  message: string;
+  status: "new" | "contacted" | "closed";
+  createdAt: string;
+  source: string;
+};
+
+export type Order = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  items: { name: string; qty: number; unit: string }[];
+  message?: string;
+  status: "pending" | "processing" | "completed";
+  createdAt: string;
+};
+
+const DB_KEY = "prado_db_v1";
+
+type DB = { leads: Lead[]; orders: Order[]; settings: Record<string, string> };
+
+function readLocal(): DB {
+  try {
+    return JSON.parse(localStorage.getItem(DB_KEY) || "{}") as DB;
+  } catch {
+    return {} as DB;
+  }
+}
+function writeLocal(db: DB) {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+function uid() {
+  return Math.random().toString(36).slice(2, 10).toUpperCase();
+}
+
+async function post(path: string, body: unknown): Promise<any | null> {
+  try {
+    const res = await fetch(`/api/${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) return await res.json();
+  } catch {
+    /* server not available — local fallback */
+  }
+  return null;
+}
+
+export async function submitLead(data: Omit<Lead, "id" | "status" | "createdAt">) {
+  const server = await post("leads", data);
+  const db = readLocal();
+  const lead: Lead = {
+    ...data,
+    id: server?.id || uid(),
+    status: "new",
+    createdAt: new Date().toISOString(),
+  };
+  db.leads = [lead, ...(db.leads || [])];
+  writeLocal(db);
+  return lead;
+}
+
+export async function submitOrder(data: Omit<Order, "id" | "status" | "createdAt">) {
+  const server = await post("orders", data);
+  const db = readLocal();
+  const order: Order = {
+    ...data,
+    id: server?.id || uid(),
+    status: "pending",
+    createdAt: new Date().toISOString(),
+  };
+  db.orders = [order, ...(db.orders || [])];
+  writeLocal(db);
+  return order;
+}
+
+export function getLeads(): Lead[] {
+  return readLocal().leads || [];
+}
+export function getOrders(): Order[] {
+  return readLocal().orders || [];
+}
+export function updateLead(id: string, patch: Partial<Lead>) {
+  const db = readLocal();
+  db.leads = (db.leads || []).map((l) => (l.id === id ? { ...l, ...patch } : l));
+  writeLocal(db);
+}
+export function updateOrder(id: string, patch: Partial<Order>) {
+  const db = readLocal();
+  db.orders = (db.orders || []).map((o) => (o.id === id ? { ...o, ...patch } : o));
+  writeLocal(db);
+}
+
+/* ---------- cart ---------- */
+export type CartItem = { id: string; name: string; unit: string; qty: number };
+const CART_KEY = "prado_cart_v1";
+export function getCart(): CartItem[] {
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+export function saveCart(items: CartItem[]) {
+  localStorage.setItem(CART_KEY, JSON.stringify(items));
+}

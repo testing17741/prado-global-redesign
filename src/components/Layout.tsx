@@ -1,0 +1,196 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { site } from "../data/site";
+
+export function SEO({
+  title,
+  description,
+  schema,
+}: {
+  title: string;
+  description: string;
+  schema?: object;
+}) {
+  const fullTitle = `${title} | Prado Global`;
+  useEffect(() => {
+    document.title = fullTitle;
+    const setMeta = (attr: "name" | "property", key: string, value: string) => {
+      let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.content = value;
+    };
+    setMeta("name", "description", description);
+    setMeta("property", "og:title", fullTitle);
+    setMeta("property", "og:description", description);
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "robots", "index, follow, max-image-preview:large");
+
+    const old = document.getElementById("ld-schema");
+    old?.remove();
+    const script = document.createElement("script");
+    script.id = "ld-schema";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(
+      schema || {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: site.name,
+        description: site.description,
+        url: "https://pradoglobal.in",
+        email: site.email,
+        telephone: site.phone,
+      },
+    );
+    document.head.appendChild(script);
+  }, [fullTitle, description, schema]);
+  return null;
+}
+
+function RevealObserver() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return null;
+}
+
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About Us" },
+  { to: "/services", label: "Services" },
+  { to: "/products", label: "Products" },
+  { to: "/locations", label: "Locations" },
+  { to: "/contact", label: "Contact" },
+];
+
+export default function Layout({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const loc = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll);
+    const update = () => {
+      try {
+        setCartCount(JSON.parse(localStorage.getItem("prado_cart_v1") || "[]").length);
+      } catch { /* ignore */ }
+    };
+    window.addEventListener("cart-changed", update);
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("cart-changed", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+    window.scrollTo(0, 0);
+  }, [loc.pathname]);
+
+  return (
+    <>
+      <RevealObserver />
+      <header className={`header ${scrolled ? "scrolled" : ""}`}>
+        <div className="container header-inner">
+          <Link to="/" className="logo">
+            <span className="logo-mark">P</span>
+            <span>
+              Prado<span style={{ color: "var(--gold)" }}>Global</span>
+            </span>
+          </Link>
+          <nav className={`nav ${open ? "open" : ""}`}>
+            {navLinks.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={loc.pathname === l.to ? "active" : ""}
+              >
+                {l.label}
+              </Link>
+            ))}
+            <Link to="/cart" className="quote-btn" style={{ position: "relative" }}>
+              Cart
+              {cartCount > 0 && <span className="cart-dot">{cartCount}</span>}
+            </Link>
+          </nav>
+          <button
+            className="mobile-menu-btn"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
+      </header>
+      <main>{children}</main>
+      <footer className="footer">
+        <div className="container">
+          <div className="grid-4" style={{ gap: 40 }}>
+            <div>
+              <Link to="/" className="logo" style={{ color: "#fff" }}>
+                <span className="logo-mark">P</span>
+                <span>Prado<span style={{ color: "var(--gold)" }}>Global</span></span>
+              </Link>
+              <p style={{ marginTop: 18, fontSize: 14, lineHeight: 1.7 }}>
+                {site.subtitle}. Built on friendship, driven by excellence.
+              </p>
+            </div>
+            <div>
+              <h4>Quick Links</h4>
+              {navLinks.map((l) => (
+                <div key={l.to} style={{ marginBottom: 9 }}>
+                  <Link to={l.to} style={{ fontSize: 14 }}>{l.label}</Link>
+                </div>
+              ))}
+            </div>
+            <div>
+              <h4>Services</h4>
+              {["Ready Mix Concrete", "AAC Blocks", "River Sand", "Ready Mix Plaster"].map((s) => (
+                <div key={s} style={{ marginBottom: 9, fontSize: 14 }}>{s}</div>
+              ))}
+            </div>
+            <div>
+              <h4>Get in Touch</h4>
+              <div style={{ fontSize: 14, lineHeight: 2 }}>
+                <div><Mail size={14} style={{ marginRight: 8, color: "var(--gold)" }} />{site.email}</div>
+                <div><Phone size={14} style={{ marginRight: 8, color: "var(--gold)" }} />{site.phone}</div>
+                <div><MapPin size={14} style={{ marginRight: 8, color: "var(--gold)" }} />PAN-India Reach</div>
+              </div>
+              <Link to="/contact" className="btn btn-primary mt-16" style={{ fontSize: 13, padding: "11px 18px" }}>
+                Request a Quote <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <div>© {new Date().getFullYear()} Prado Global. All rights reserved.</div>
+            <div>
+              Developed by <a href={site.developedByUrl} target="_blank" rel="noreferrer" style={{ color: "var(--gold-light)", fontWeight: 700 }}>{site.developedBy}</a>
+              {" · "}
+              <Link to="/admin">Admin</Link>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
