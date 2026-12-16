@@ -20,15 +20,17 @@ export default function Services() {
       <section className="section">
         <div className="container grid-2" style={{ gap: 40 }}>
           {catalog.map((p) => (
-            <div className="card reveal" key={p.id} style={{ display: "grid", gridTemplateColumns: "180px 1fr" }}>
-              <img src={p.image} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} loading="lazy" />
+            <div className="card reveal service-detail" key={p.id}>
+              <Link to={`/products#${p.id}`} aria-label={`View ${p.name}`} style={{ display: "block" }}>
+                <img src={p.image} alt={p.name} className="service-detail-img" loading="lazy" />
+              </Link>
               <div style={{ padding: 28 }}>
-                <h3 style={{ fontSize: 21, color: "var(--green-deep)", marginBottom: 8 }}>{p.name}</h3>
+                <Link to={`/products#${p.id}`}><h3 style={{ fontSize: 21, color: "var(--green-deep)", marginBottom: 8 }}>{p.name}</h3></Link>
                 <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.7 }}>{p.description}</p>
                 <div className="feature-list mt-16">
                   {p.features.map((f) => <span className="feature-chip" key={f}><Check size={11} style={{ display: "inline", marginRight: 4 }} />{f}</span>)}
                 </div>
-                <Link to={`/products#${p.id}`} className="btn btn-green mt-16" style={{ fontSize: 13, padding: "10px 18px" }}>View Details</Link>
+                <Link to={`/products#${p.id}`} className="btn btn-green mt-16" style={{ fontSize: 13, padding: "10px 18px" }}>View details</Link>
               </div>
             </div>
           ))}

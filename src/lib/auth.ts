@@ -1,4 +1,19 @@
 const LOCAL_KEY = "prado_local_admin";
+const ROLE_KEY = "prado_local_role";
+const SUPER_ADMIN_EMAIL = "admin@esitesz.com";
+
+function sessionRole(email: string, role?: string) {
+  return role === "superadmin" || email.toLowerCase() === SUPER_ADMIN_EMAIL ? "superadmin" : "team";
+}
+
+function storeSession(email: string, role?: string) {
+  sessionStorage.setItem(LOCAL_KEY, email);
+  sessionStorage.setItem(ROLE_KEY, sessionRole(email, role));
+}
+
+export function getSessionRole() {
+  return sessionStorage.getItem(ROLE_KEY) || "team";
+}
 
 export async function requestCode(email: string) {
   try {
@@ -32,15 +47,15 @@ export async function verifyCode(email: string, code: string) {
     try { data = await res.json(); } catch { /* dev server HTML */ }
     if (import.meta.env.DEV && (!res.ok || !data.ok)) {
       if (code !== "000000") return { ok: false, data: { error: "Local code is 000000" } };
-      sessionStorage.setItem(LOCAL_KEY, email);
-      return { ok: true, data: { email } };
+      storeSession(email, "superadmin");
+      return { ok: true, data: { email, role: "superadmin" } };
     }
-    if (res.ok && data.ok) sessionStorage.setItem(LOCAL_KEY, email);
+    if (res.ok && data.ok) storeSession(email, data.role);
     return { ok: res.ok && !!data.ok, data };
   } catch {
     if (import.meta.env.DEV && code === "000000") {
-      sessionStorage.setItem(LOCAL_KEY, email);
-      return { ok: true, data: { email } };
+      storeSession(email, "superadmin");
+      return { ok: true, data: { email, role: "superadmin" } };
     }
     return { ok: false, data: { error: "Network error" } };
   }
@@ -50,13 +65,17 @@ export async function checkSession() {
   try {
     const res = await fetch("/api/auth/me", { credentials: "same-origin" });
     const data: any = await res.json().catch(() => ({}));
-    if (res.ok && data.email) return true;
+    if (res.ok && data.email) {
+      storeSession(data.email, data.role);
+      return true;
+    }
   } catch { /* offline */ }
   return import.meta.env.DEV && !!sessionStorage.getItem(LOCAL_KEY);
 }
 
 export async function logout() {
   sessionStorage.removeItem(LOCAL_KEY);
+  sessionStorage.removeItem(ROLE_KEY);
   await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => {});
 }
 

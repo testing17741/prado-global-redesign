@@ -60,17 +60,19 @@ export default function Home() {
           <div className="grid-4 mt-16">
             {catalog.map((s) => (
               <div className="card service-card reveal" key={s.id}>
-                <div style={{ position: "relative" }}>
+                <Link to={`/products#${s.id}`} style={{ display: "block", position: "relative" }} aria-label={`View ${s.name}`}>
                   <img src={s.image} alt={s.name} className="service-img" loading="lazy" />
                   {s.badge && <span className="badge">{s.badge}</span>}
-                </div>
+                </Link>
                 <div className="service-card-body">
-                  <h3>{s.name}</h3>
+                  <Link to={`/products#${s.id}`}><h3 style={{ transition: "color .2s" }}>{s.name}</h3></Link>
                   <p>{s.description}</p>
                   <div className="feature-list">
                     {s.features.map((f) => <span className="feature-chip" key={f}><Check size={11} style={{ display: "inline", marginRight: 4 }} />{f}</span>)}
                   </div>
-                  <Link to={`/products#${s.id}`} className="text-green" style={{ fontWeight: 700, fontSize: 14 }}>Learn more →</Link>
+                  <Link to={`/products#${s.id}`} className="btn btn-dark-outline" style={{ fontSize: 13, padding: "10px 16px", marginTop: 4 }}>
+                    Learn more <ArrowRight size={15} />
+                  </Link>
                 </div>
               </div>
             ))}

@@ -1,5 +1,5 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
-import { allowedEmails, clean, getSecret, jsonError, rateLimit, sha256, signToken, clientIp } from "../../lib/helpers";
+import { allowedEmails, clean, getSecret, isSuperAdmin, jsonError, rateLimit, sha256, signToken, clientIp } from "../../lib/helpers";
 
 export const onRequestPost: PagesFunction = async ({ request, env }) => {
   try {
@@ -10,7 +10,7 @@ export const onRequestPost: PagesFunction = async ({ request, env }) => {
     const email = clean(body.email, 200).toLowerCase();
     const code = clean(body.code, 6);
     if (!/^\d{6}$/.test(code)) return jsonError("Enter the 6-digit code.");
-    if (!allowedEmails(env).includes(email)) return jsonError("Not authorised.", 403);
+    if (!(await allowedEmails(env)).includes(email)) return jsonError("Not authorised.", 403);
 
     const row = await env.DB.prepare("SELECT * FROM auth_codes WHERE email = ?").bind(email).first<any>();
     if (!row || row.expires_at < Date.now()) return jsonError("Code expired. Request a new one.");
@@ -30,7 +30,7 @@ export const onRequestPost: PagesFunction = async ({ request, env }) => {
 
     const url = new URL(request.url);
     const secure = url.protocol === "https:" ? "Secure; " : "";
-    return Response.json({ ok: true }, {
+    return Response.json({ ok: true, email, role: (await isSuperAdmin(email, env)) ? "superadmin" : "team" }, {
       headers: {
         "Set-Cookie": `prado_session=${encodeURIComponent(token)}; Path=/; HttpOnly; ${secure}SameSite=Strict; Max-Age=${7 * 86400}`,
       },

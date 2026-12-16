@@ -25,9 +25,11 @@ npx wrangler d1 execute prado-global-db --file=./schema.sql --remote
 
 echo
 echo "3) Set secrets (type values when prompted):"
+echo "   Super Admin is always admin@esitesz.com."
 npx wrangler pages secret put SESSION_SECRET
 npx wrangler pages secret put ADMIN_EMAILS
-npx wrangler pages secret put RESEND_API_KEY || true
+npx wrangler pages secret put EMAIL_WEBHOOK_URL
+npx wrangler pages secret put EMAIL_API_SECRET
 npx wrangler pages secret put NOTIFY_EMAIL || true
 
 echo

@@ -27,16 +27,6 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS quotations (
-  id TEXT PRIMARY KEY,
-  customer TEXT NOT NULL,
-  email TEXT NOT NULL,
-  items TEXT NOT NULL,
-  notes TEXT,
-  valid_until TEXT NOT NULL,
-  created_at TEXT NOT NULL
-);
-
 CREATE TABLE IF NOT EXISTS site_content (
   id TEXT PRIMARY KEY,
   value TEXT NOT NULL,

@@ -31,20 +31,9 @@ export type Order = {
   createdAt: string;
 };
 
-export type Quotation = {
-  id: string;
-  customer: string;
-  email: string;
-  items: { name: string; qty: number; unit: string; rate: string }[];
-  notes: string;
-  validUntil: string;
-  validDays?: number;
-  createdAt: string;
-};
-
 const DB_KEY = "prado_db_v1";
 
-type DB = { leads: Lead[]; orders: Order[]; quotations: Quotation[]; activity: { id: string; action: string; detail: string; at: string }[]; settings: Record<string, string> };
+type DB = { leads: Lead[]; orders: Order[]; activity: { id: string; action: string; detail: string; at: string }[]; settings: Record<string, string> };
 
 function readLocal(): DB {
   try {
@@ -170,14 +159,6 @@ export async function updateServerStatus(type: "lead" | "order", id: string, sta
   } catch { /* ignore — local update still applied */ }
 }
 
-export function getQuotations(): Quotation[] {
-  return readLocal().quotations || [];
-}
-export function saveQuotation(q: Quotation) {
-  const db = readLocal();
-  db.quotations = [q, ...(db.quotations || [])];
-  writeLocal(db);
-}
 export function logActivity(action: string, detail: string) {
   const db = readLocal();
   db.activity = [{ id: uid(), action, detail, at: new Date().toISOString() }, ...(db.activity || [])].slice(0, 100);

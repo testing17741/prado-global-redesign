@@ -25,7 +25,7 @@ export type Content = {
   whyUs: { title: string; desc: string; icon: string }[];
   founders: { name: string; role: string; image: string }[];
   rmcPlants: string[];
-  settings: { ecommerceEnabled: boolean; adminPath: string };
+  settings: { ecommerceEnabled: boolean; adminPath: string; superAdminEmail: string; teamEmails: string[] };
 };
 
 export const defaultContent: Content = {
@@ -201,13 +201,13 @@ export const defaultContent: Content = {
     { title: "Work we can show you", desc: "50+ delivered projects and clients who call us back.", icon: "award" },
   ],
   founders: [
-    { name: "Prajeet Rajan", role: "Founder & CEO", image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" },
-    { name: "Abhyudaya Das", role: "Founder & Director", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" },
+    { name: "Prajeet Rajan", role: "Founder & CEO", image: "/founders/prajeet.png" },
+    { name: "Abhyudaya Das", role: "Founder & Director", image: "/founders/abhyudaya.png" },
   ],
   rmcPlants: [
     "Mumbai Metropolitan Region", "Delhi NCR", "Pune", "Bengaluru", "Hyderabad", "Chennai",
     "Coimbatore", "Ahmedabad", "Surat", "Jaipur", "Kolkata", "Bhubaneshwar",
     "Guwahati", "Lucknow", "Patna", "Nagpur", "Indore", "Goa",
   ],
-  settings: { ecommerceEnabled: true, adminPath: "pgl-console" },
+  settings: { ecommerceEnabled: true, adminPath: "pgl-console", superAdminEmail: "admin@esitesz.com", teamEmails: ["admin@esitesz.com"] },
 };

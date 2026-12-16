@@ -1,6 +1,6 @@
 # Prado Global — Operations-ready website
 
-Modern, fast website for Prado Global with a full content CMS, email-code admin login, enquiry pipeline, quotation tool, rate limiting, security headers and India/global compliance pages.
+Modern, fast website for Prado Global with a full content CMS, email-code admin login, enquiry pipeline, rate limiting, security headers and India/global compliance pages.
 
 **Developed by [esitesz](https://esitesz.com)**
 
@@ -15,9 +15,19 @@ The site works with bundled content and browser storage when Cloudflare function
 Default: **`/pgl-console`** — it is deliberately not `/admin`. Change the path any time in **Console → Website Content → Settings**, then update `robots.txt`.
 
 Login is email + one-time code (no password):
-- Set `ADMIN_EMAILS` (comma-separated) in Cloudflare secrets. Default: `info@pradoglobal.in`.
-- With `RESEND_API_KEY` set, the code is emailed.
-- For local testing, set `DEV_MODE=true` as a Pages env var and leave Resend unset — the code is shown on screen. **Never enable DEV_MODE in production.**
+- Super Admin: **`admin@esitesz.com`** (enforced server-side).
+- Team access: `ADMIN_EMAILS` secret or **Console → Settings → Team emails**.
+- Emails are delivered through the Google Apps Script relay below.
+- For local testing only, set `DEV_MODE=true` and leave email delivery unset — the code is shown on screen. **Never enable DEV_MODE in production.**
+
+## Email relay (Google Apps Script)
+Use `docs/apps-script-email.gs` to create a web app that sends via your Google account.
+Set these Cloudflare secrets:
+- `EMAIL_WEBHOOK_URL` — the Apps Script web app URL
+- `EMAIL_API_SECRET` — the same `SEND_SECRET` used in the script
+- `NOTIFY_EMAIL` — address that receives enquiry/order notifications
+
+`RESEND_API_KEY` is still supported as a fallback, but Apps Script is used first when configured.
 
 Session cookie: `httpOnly`, `Secure` on HTTPS, `SameSite=Strict`, 7 days. All logins and changes are recorded in the activity log.
 
@@ -27,10 +37,9 @@ Session cookie: `httpOnly`, `Secure` on HTTPS, `SameSite=Strict`, 7 days. All lo
 | Overview | Lead/order counts, weekly enquiries, service breakdown, activity feed |
 | Enquiries | Pipeline with status (new → contacted → quoted → won/lost), priority, assignee, internal notes, CSV export |
 | Orders | Order status and CSV export |
-| Quotations | Build a quote from the product catalogue, set validity, print/PDF from browser |
 | Website Content | Edit **all** site text, product catalogue, founders, cities, FAQs, contact details, images, SEO text and legal labels — changes publish instantly |
-| Activity Log | Audit trail of logins, updates, exports, quotes and content edits |
-| Settings | E-commerce ON/OFF, console path, security and deployment status |
+| Activity Log | Audit trail of logins, updates and content edits |
+| Settings | E-commerce ON/OFF and access controls |
 
 Turning e-commerce OFF hides the cart sitewide and swaps "Add to Enquiry" for direct quote buttons.
 
@@ -69,4 +78,4 @@ Then add the custom domain `pradoglobal.in` in Cloudflare Pages → Custom Domai
 D1 database name: `prado-global-db`. Schema: `schema.sql`. Build: `npm run build`, output: `dist`.
 
 ## Stack
-React + TypeScript + Vite · Cloudflare Pages Functions + D1 · Resend (optional email) · JSON-LD, llms.txt, sitemap.xml.
+React + TypeScript + Vite · Cloudflare Pages Functions + D1 · Google Apps Script email relay · JSON-LD, llms.txt, sitemap.xml.

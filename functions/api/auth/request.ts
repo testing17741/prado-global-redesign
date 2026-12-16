@@ -1,5 +1,5 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
-import { allowedEmails, clean, getSecret, jsonError, rateLimit, sendEmail, sha256, clientIp, validEmail } from "../../lib/helpers";
+import { allowedEmails, clean, emailWebhookUrl, getSecret, jsonError, rateLimit, sendEmail, sha256, clientIp, validEmail } from "../../lib/helpers";
 
 export const onRequestPost: PagesFunction = async ({ request, env }) => {
   try {
@@ -9,7 +9,7 @@ export const onRequestPost: PagesFunction = async ({ request, env }) => {
     const body = await request.json<any>();
     const email = clean(body.email, 200).toLowerCase();
     if (!validEmail(email)) return jsonError("Enter a valid email address.");
-    if (!allowedEmails(env).includes(email)) return jsonError("This email is not authorised.", 403);
+    if (!(await allowedEmails(env)).includes(email)) return jsonError("This email is not authorised.", 403);
 
     const code = String(Math.floor(100000 + Math.random() * 900000));
     const secret = getSecret(env, "SESSION_SECRET", "prado-dev-secret-change-me");
@@ -20,7 +20,9 @@ export const onRequestPost: PagesFunction = async ({ request, env }) => {
     await sendEmail(env, [email], "Your Prado Global console code", `<h2>Sign-in code</h2><p>Your code is <strong>${code}</strong>. It expires in 10 minutes. If you did not request this, ignore this email.</p>`);
 
     const response: any = { ok: true };
-    if (env.DEV_MODE === "true" && !env.RESEND_API_KEY) response.devCode = code;
+    const host = new URL(request.url).hostname;
+    const isLocal = host === "localhost" || host === "127.0.0.1";
+    if (env.DEV_MODE === "true" && isLocal && !env.RESEND_API_KEY && !emailWebhookUrl(env)) response.devCode = code;
     return Response.json(response);
   } catch (e: any) {
     return jsonError(e.message || "Request failed", 500);
