@@ -1,19 +1,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
-import { site } from "../data/site";
+import { useContent } from "../lib/content";
 import { useEcommerce } from "../lib/settings";
+import ConsentBanner from "./ConsentBanner";
 
-export function SEO({
-  title,
-  description,
-  schema,
-}: {
-  title: string;
-  description: string;
-  schema?: object;
-}) {
-  const fullTitle = `${title} | Prado Global`;
+export function SEO({ title, description, schema, noindex }: { title: string; description: string; schema?: object; noindex?: boolean }) {
+  const { content } = useContent();
+  const fullTitle = `${title} | ${content.site.name}`;
   useEffect(() => {
     document.title = fullTitle;
     const setMeta = (attr: "name" | "property", key: string, value: string) => {
@@ -29,7 +23,7 @@ export function SEO({
     setMeta("property", "og:title", fullTitle);
     setMeta("property", "og:description", description);
     setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "robots", "index, follow, max-image-preview:large");
+    setMeta("name", "robots", noindex ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large");
 
     const old = document.getElementById("ld-schema");
     old?.remove();
@@ -40,19 +34,20 @@ export function SEO({
       schema || {
         "@context": "https://schema.org",
         "@type": "Organization",
-        name: site.name,
-        description: site.description,
+        name: content.site.name,
+        description: content.site.description,
         url: "https://pradoglobal.in",
-        email: site.email,
-        telephone: site.phone,
+        email: content.site.email,
+        telephone: content.site.phone,
       },
     );
     document.head.appendChild(script);
-  }, [fullTitle, description, schema]);
+  }, [fullTitle, description, schema, noindex, content]);
   return null;
 }
 
 function RevealObserver() {
+  const loc = useLocation();
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
     const io = new IntersectionObserver(
@@ -68,7 +63,7 @@ function RevealObserver() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [loc.pathname]);
   return null;
 }
 
@@ -86,6 +81,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const ecom = useEcommerce();
+  const { content } = useContent();
   const loc = useLocation();
 
   useEffect(() => {
@@ -109,6 +105,8 @@ export default function Layout({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
   }, [loc.pathname]);
 
+  const { site, footer, settings } = content;
+
   return (
     <>
       <RevealObserver />
@@ -117,79 +115,62 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Link to="/" className="logo">
             <span className="logo-mark">P</span>
             <span>
-              Prado<span style={{ color: "var(--gold)" }}>Global</span>
+              {site.name.split(" ")[0]}<span style={{ color: "var(--gold)" }}>{site.name.split(" ").slice(1).join(" ")}</span>
             </span>
           </Link>
           <nav className={`nav ${open ? "open" : ""}`}>
             {navLinks.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className={loc.pathname === l.to ? "active" : ""}
-              >
+              <Link key={l.to} to={l.to} className={loc.pathname === l.to ? "active" : ""}>
                 {l.label}
               </Link>
             ))}
-            {ecom && (
+            {ecom ? (
               <Link to="/cart" className="quote-btn" style={{ position: "relative" }}>
                 Cart
                 {cartCount > 0 && <span className="cart-dot">{cartCount}</span>}
               </Link>
-            )}
-            {!ecom && (
+            ) : (
               <Link to="/contact" className="quote-btn">Get a Quote</Link>
             )}
           </nav>
-          <button
-            className="mobile-menu-btn"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
+          <button className="mobile-menu-btn" onClick={() => setOpen(!open)} aria-label="Toggle menu">
             {open ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </header>
+
       <main>{children}</main>
+
       <footer className="footer">
         <div className="container">
           <div className="grid-4" style={{ gap: 40 }}>
             <div>
               <Link to="/" className="logo" style={{ color: "#fff" }}>
                 <span className="logo-mark">P</span>
-                <span>Prado<span style={{ color: "var(--gold)" }}>Global</span></span>
+                <span>{site.name.split(" ")[0]}<span style={{ color: "var(--gold)" }}>{site.name.split(" ").slice(1).join(" ")}</span></span>
               </Link>
-              <p style={{ marginTop: 18, fontSize: 14, lineHeight: 1.7 }}>
-                {site.subtitle}. Built on friendship, driven by excellence.
-              </p>
+              <p style={{ marginTop: 18, fontSize: 14, lineHeight: 1.7 }}>{footer.blurb}</p>
             </div>
             <div>
               <h4>Quick Links</h4>
               {navLinks.map((l) => (
-                <div key={l.to} style={{ marginBottom: 9 }}>
-                  <Link to={l.to} style={{ fontSize: 14 }}>{l.label}</Link>
-                </div>
+                <div key={l.to} style={{ marginBottom: 9 }}><Link to={l.to} style={{ fontSize: 14 }}>{l.label}</Link></div>
               ))}
             </div>
             <div>
               <h4>Services</h4>
-              {["Ready Mix Concrete", "AAC Blocks", "River Sand", "Ready Mix Plaster"].map((s) => (
-                <div key={s} style={{ marginBottom: 9, fontSize: 14 }}>{s}</div>
+              {content.catalog.map((s) => (
+                <div key={s.id} style={{ marginBottom: 9, fontSize: 14 }}>{s.name}</div>
               ))}
             </div>
             <div>
               <h4>Get in Touch</h4>
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <a
-                  href={`mailto:${site.email}`}
-                  style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}
-                >
+                <a href={`mailto:${site.email}`} style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}>
                   <Mail size={16} style={{ color: "var(--gold)", flexShrink: 0 }} />
                   <span>{site.email}</span>
                 </a>
-                <a
-                  href={`tel:${site.phone.replace(/\s/g, "")}`}
-                  style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}
-                >
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}>
                   <Phone size={16} style={{ color: "var(--gold)", flexShrink: 0 }} />
                   <span>{site.phone}</span>
                 </a>
@@ -204,15 +185,21 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
           </div>
           <div className="footer-bottom">
-            <div>© {new Date().getFullYear()} Prado Global. All rights reserved.</div>
+            <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+              <span>© {new Date().getFullYear()} {site.name}. {footer.copyright}</span>
+              <Link to="/privacy">{footer.privacy}</Link>
+              <Link to="/terms">{footer.terms}</Link>
+              <Link to="/cookies">{footer.cookies}</Link>
+            </div>
             <div>
               Developed by <a href={site.developedByUrl} target="_blank" rel="noreferrer" style={{ color: "var(--gold-light)", fontWeight: 700 }}>{site.developedBy}</a>
               {" · "}
-              <Link to="/admin">Admin</Link>
+              <Link to={`/${settings.adminPath}`} rel="nofollow">Console</Link>
             </div>
           </div>
         </div>
       </footer>
+      <ConsentBanner />
     </>
   );
 }

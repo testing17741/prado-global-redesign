@@ -8,7 +8,7 @@ import { useEcommerce } from "../lib/settings";
 export default function Cart() {
   const ecom = useEcommerce();
   const [items, setItems] = useState<CartItem[]>([]);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "", consent: false });
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [orderId, setOrderId] = useState("");
 
@@ -94,6 +94,10 @@ export default function Cart() {
                   <div className="field"><label>Email *</label><input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@company.com" /></div>
                   <div className="field"><label>Phone *</label><input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 98765 43210" /></div>
                   <div className="field"><label>Additional Details</label><textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Site location, timeline, specifications..." /></div>
+                  <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontSize: 12, color: "var(--muted)", margin: "4px 0 16px", lineHeight: 1.6 }}>
+                    <input type="checkbox" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} style={{ marginTop: 3 }} required />
+                    <span>I agree to the <Link to="/privacy" target="_blank" style={{ color: "var(--green)", fontWeight: 700 }}>Privacy Policy</Link> and consent to being contacted about this enquiry.</span>
+                  </label>
                   <button className="btn btn-primary" style={{ width: "100%" }} disabled={state === "loading"}>
                     {state === "loading" ? <><Loader2 size={18} className="spin" /> Submitting...</> : "Submit Enquiry"}
                   </button>

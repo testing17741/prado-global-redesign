@@ -1,40 +1,30 @@
 import type { PagesFunction } from "@cloudflare/workers-types";
+import { clean, clientIp, jsonError, rateLimit, sendEmail, validEmail } from "../lib/helpers";
 
-type Env = {
-  DB: D1Database;
-  RESEND_API_KEY?: string;
-  NOTIFY_EMAIL?: string;
-};
-
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost: PagesFunction = async ({ request, env }) => {
   try {
-    const body = await request.json<any>();
-    if (!body.name || !body.email || !body.phone) {
-      return Response.json({ error: "Missing required fields" }, { status: 400 });
+    if (!(await rateLimit(env, `lead:${clientIp(request)}`, 5, 3600))) {
+      return jsonError("Too many enquiries from this network. Please try again later.", 429);
     }
+    const b = await request.json<any>();
+    const email = clean(b.email, 200).toLowerCase();
+    if (!b.name || !b.phone || !validEmail(email)) return jsonError("Please provide a name, email and phone number.");
+    if (b.consent !== true) return jsonError("Consent to the privacy policy is required.", 400);
+
     const id = crypto.randomUUID().slice(0, 8).toUpperCase();
+    const service = clean(b.service, 120);
     await env.DB.prepare(
-      "INSERT INTO leads (id, name, email, phone, company, service, message, status, source, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)"
+      "INSERT INTO leads (id, name, email, phone, company, service, message, status, priority, source, consent, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
     ).bind(
-      id, body.name, body.email, body.phone, body.company || "", body.service || "",
-      body.message || "", "new", body.source || "", new Date().toISOString()
+      id, clean(b.name, 150), email, clean(b.phone, 40), clean(b.company, 150), service,
+      clean(b.message, 4000), "new", "normal", clean(b.source, 200), 1, new Date().toISOString()
     ).run();
 
-    // Email notification via Resend (optional — set RESEND_API_KEY secret)
-    if (env.RESEND_API_KEY && env.NOTIFY_EMAIL) {
-      await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: "Prado Global <onboarding@resend.dev>",
-          to: [env.NOTIFY_EMAIL, body.email],
-          subject: `New enquiry #${id} — ${body.name}`,
-          html: `<h2>New Prado Global enquiry</h2><p><b>Name:</b> ${body.name}</p><p><b>Email:</b> ${body.email}</p><p><b>Phone:</b> ${body.phone}</p><p><b>Service:</b> ${body.service}</p><p><b>Message:</b> ${body.message}</p>`,
-        }),
-      }).catch(() => {});
-    }
+    await sendEmail(env, [env.NOTIFY_EMAIL || email, email], `Enquiry ${id} — ${service || "Prado Global"}`,
+      `<h2>New enquiry</h2><p><b>Name:</b> ${clean(b.name, 150)}</p><p><b>Email:</b> ${email}</p><p><b>Phone:</b> ${clean(b.phone, 40)}</p><p><b>Service:</b> ${service}</p><p><b>Message:</b> ${clean(b.message, 4000)}</p>`);
+
     return Response.json({ id }, { status: 201 });
   } catch (e: any) {
-    return Response.json({ error: e.message }, { status: 500 });
+    return jsonError(e.message || "Could not save enquiry", 500);
   }
 };

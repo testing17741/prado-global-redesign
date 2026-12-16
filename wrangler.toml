@@ -2,6 +2,9 @@ name = "prado-global"
 compatibility_date = "2026-01-01"
 pages_build_output_dir = "./dist"
 
+[vars]
+DEV_MODE = "false"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "prado-global-db"

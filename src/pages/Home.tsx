@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, Tag, MapPinned, Headphones, Award, ArrowRight, Check } from "lucide-react";
 import { SEO } from "../components/Layout";
 import LeadForm from "../components/LeadForm";
-import { services, whyUs, founders, rmcPlants } from "../data/site";
+import { useContent } from "../lib/content";
 
 const icons: Record<string, React.ReactNode> = {
   shield: <ShieldCheck size={24} />,
@@ -14,57 +14,51 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 export default function Home() {
+  const { content } = useContent();
+  const { hero, home, catalog, whyUs, founders, rmcPlants, site } = content;
   return (
     <>
       <SEO
         title="Construction Materials Supplier Across India"
-        description="Prado Global — premium Ready Mix Concrete, AAC Blocks, River Sand & Ready Mix Plaster supplier across India. 10+ years, 50+ projects. Request a quote."
+        description={site.description}
         schema={{
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "Prado Global",
+          name: site.name,
           url: "https://pradoglobal.in",
-          description: "Premium supplier of construction materials across India",
-          foundingDate: "2015",
+          description: site.subtitle,
           founders: founders.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.role })),
           areaServed: { "@type": "Country", name: "India" },
-          contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "info@pradoglobal.in" },
+          contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email },
         }}
       />
 
-      {/* HERO */}
       <section className="hero">
         <div className="container hero-content">
-          <div className="eyebrow" style={{ color: "var(--gold-light)" }}>Premium supplier of construction materials across India</div>
-          <h1>From Earth <span>To Excellence</span></h1>
-          <p className="hero-sub">
-            Building India's future with quality-certified Ready Mix Concrete, AAC Blocks, River Sand and Ready Mix Plaster — delivered on time, every time.
-          </p>
+          <div className="eyebrow" style={{ color: "var(--gold-light)" }}>{hero.eyebrow}</div>
+          <h1>{hero.line1} <span>{hero.line2}</span></h1>
+          <p className="hero-sub">{hero.sub}</p>
           <div className="hero-actions">
-            <Link to="/contact" className="btn btn-primary">Request a Quote <ArrowRight size={18} /></Link>
-            <Link to="/services" className="btn btn-outline">Explore Services</Link>
+            <Link to="/contact" className="btn btn-primary">{hero.cta1} <ArrowRight size={18} /></Link>
+            <Link to="/services" className="btn btn-outline">{hero.cta2}</Link>
           </div>
           <div className="hero-stats">
-            <div className="hero-stat"><strong>100%</strong><span>Quality Assured</span></div>
-            <div className="hero-stat"><strong>50+</strong><span>Projects Delivered</span></div>
-            <div className="hero-stat"><strong>10+</strong><span>Years Experience</span></div>
-            <div className="hero-stat"><strong>18</strong><span>RMC Plant Cities</span></div>
+            {hero.stats.map((s) => (
+              <div className="hero-stat" key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* SERVICES */}
       <section className="section">
         <div className="container">
           <div className="center reveal">
-            <div className="eyebrow">Our Premium Services</div>
-            <h2 className="section-title">Comprehensive construction material solutions</h2>
-            <p className="section-sub" style={{ margin: "16px auto 0" }}>
-              Tailored to meet your project requirements — from foundation to finish.
-            </p>
+            <div className="eyebrow">{home.servicesEyebrow}</div>
+            <h2 className="section-title">{home.servicesTitle}</h2>
+            <p className="section-sub" style={{ margin: "16px auto 0" }}>{home.servicesSub}</p>
           </div>
           <div className="grid-4 mt-16">
-            {services.map((s) => (
+            {catalog.map((s) => (
               <div className="card service-card reveal" key={s.id}>
                 <div style={{ position: "relative" }}>
                   <img src={s.image} alt={s.name} className="service-img" loading="lazy" />
@@ -76,9 +70,7 @@ export default function Home() {
                   <div className="feature-list">
                     {s.features.map((f) => <span className="feature-chip" key={f}><Check size={11} style={{ display: "inline", marginRight: 4 }} />{f}</span>)}
                   </div>
-                  <Link to={`/products#${s.id}`} className="text-green" style={{ fontWeight: 700, fontSize: 14 }}>
-                    Learn more →
-                  </Link>
+                  <Link to={`/products#${s.id}`} className="text-green" style={{ fontWeight: 700, fontSize: 14 }}>Learn more →</Link>
                 </div>
               </div>
             ))}
@@ -86,20 +78,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHY US */}
       <section className="section bg-cream">
         <div className="container">
           <div className="center reveal">
-            <div className="eyebrow">Why Choose Prado Global?</div>
-            <h2 className="section-title">We deliver excellence through commitment</h2>
-            <p className="section-sub" style={{ margin: "16px auto 0" }}>
-              Innovation, unwavering quality standards, and a partner-first approach.
-            </p>
+            <div className="eyebrow">{home.whyEyebrow}</div>
+            <h2 className="section-title">{home.whyTitle}</h2>
+            <p className="section-sub" style={{ margin: "16px auto 0" }}>{home.whySub}</p>
           </div>
           <div className="grid-3 mt-16">
             {whyUs.map((w) => (
               <div className="card feature-card reveal" key={w.title}>
-                <div className="feature-icon">{icons[w.icon]}</div>
+                <div className="feature-icon">{icons[w.icon] || icons.shield}</div>
                 <h3>{w.title}</h3>
                 <p>{w.desc}</p>
               </div>
@@ -108,15 +97,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* RMC PLANTS */}
       <section className="section">
         <div className="container">
           <div className="reveal center" style={{ maxWidth: 820, margin: "0 auto" }}>
-            <div className="eyebrow">Our RMC Plant Locations</div>
-            <h2 className="section-title">Strategically positioned. Nationwide reach.</h2>
-            <p className="section-sub" style={{ margin: "16px auto 0" }}>
-              Our Ready-Mix Concrete plants are established across major metropolitan cities in India, with ongoing expansion to strengthen our nationwide presence.
-            </p>
+            <div className="eyebrow">{home.rmcEyebrow}</div>
+            <h2 className="section-title">{home.rmcTitle}</h2>
+            <p className="section-sub" style={{ margin: "16px auto 0" }}>{home.rmcSub}</p>
           </div>
           <div className="reveal" style={{ marginTop: 32 }}>
             {rmcPlants.map((p) => <span className="map-pin" key={p}><MapPinned size={13} color="var(--gold)" />{p}</span>)}
@@ -127,22 +113,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOUNDERS */}
       <section className="section bg-cream">
         <div className="container">
           <div className="center reveal">
-            <div className="eyebrow">Our Leadership</div>
-            <h2 className="section-title">Built on Friendship, Driven by Excellence</h2>
+            <div className="eyebrow">{home.foundersEyebrow}</div>
+            <h2 className="section-title">{home.foundersTitle}</h2>
           </div>
           <div className="grid-2 mt-16" style={{ maxWidth: 760, margin: "40px auto 0" }}>
             {founders.map((f) => (
               <div className="card center reveal" key={f.name} style={{ padding: 36 }}>
-                <img
-                  src={f.image}
-                  alt={f.name}
-                  style={{ width: 96, height: 96, borderRadius: "50%", objectFit: "cover", margin: "0 auto 18px", border: "3px solid var(--gold)" }}
-                  loading="lazy"
-                />
+                <img src={f.image} alt={f.name} style={{ width: 96, height: 96, borderRadius: "50%", objectFit: "cover", margin: "0 auto 18px", border: "3px solid var(--gold)" }} loading="lazy" />
                 <h3 style={{ fontSize: 20 }}>{f.name}</h3>
                 <p style={{ color: "var(--gold)", fontWeight: 700 }}>{f.role}</p>
               </div>
@@ -151,18 +131,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* QUOTE CTA */}
       <section className="section quote-section">
         <div className="container">
           <div className="grid-2" style={{ alignItems: "center", gap: 60 }}>
             <div className="reveal">
-              <div className="eyebrow" style={{ color: "var(--gold-light)" }}>Need a Custom Solution?</div>
-              <h2>Let's build something exceptional together.</h2>
-              <p>We specialize in tailored construction material solutions for projects of all sizes across India.</p>
+              <div className="eyebrow" style={{ color: "var(--gold-light)" }}>{home.quoteEyebrow}</div>
+              <h2>{home.quoteTitle}</h2>
+              <p>{home.quoteSub}</p>
             </div>
-            <div className="form-card reveal">
-              <LeadForm compact />
-            </div>
+            <div className="form-card reveal"><LeadForm compact /></div>
           </div>
         </div>
       </section>

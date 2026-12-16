@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /pgl-console
+Disallow: /cart
 
 Sitemap: https://pradoglobal.in/sitemap.xml

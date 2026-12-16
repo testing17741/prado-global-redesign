@@ -1,50 +1,71 @@
-# Prado Global — Redesigned Website
+# Prado Global — Operations-ready website
 
-Premium construction materials supplier website, redesigned with a modern green/gold brand, full SEO/AEO/GEO setup, enquiry forms with email notifications, an enquiry cart (e-commerce flow) and an admin panel.
+Modern, fast website for Prado Global with a full content CMS, email-code admin login, enquiry pipeline, quotation tool, rate limiting, security headers and India/global compliance pages.
 
 **Developed by [esitesz](https://esitesz.com)**
 
-## Stack
-- React + TypeScript + Vite
-- Cloudflare Pages (SPA) + Pages Functions (API) + D1 (database)
-- Resend (optional email notifications)
-- JSON-LD structured data, llms.txt, sitemap.xml, robots.txt
-
-## Local development
+## Run locally
 ```bash
 npm install
 npm run dev
 ```
-Forms and the admin panel work locally using browser storage fallback. Admin password (local): `prado2026`
+The site works with bundled content and browser storage when Cloudflare functions are not running.
 
-## Production deployment (Cloudflare)
+## Console (hidden path)
+Default: **`/pgl-console`** — it is deliberately not `/admin`. Change the path any time in **Console → Website Content → Settings**, then update `robots.txt`.
+
+Login is email + one-time code (no password):
+- Set `ADMIN_EMAILS` (comma-separated) in Cloudflare secrets. Default: `info@pradoglobal.in`.
+- With `RESEND_API_KEY` set, the code is emailed.
+- For local testing, set `DEV_MODE=true` as a Pages env var and leave Resend unset — the code is shown on screen. **Never enable DEV_MODE in production.**
+
+Session cookie: `httpOnly`, `Secure` on HTTPS, `SameSite=Strict`, 7 days. All logins and changes are recorded in the activity log.
+
+## What the console does
+| Tool | Purpose |
+|---|---|
+| Overview | Lead/order counts, weekly enquiries, service breakdown, activity feed |
+| Enquiries | Pipeline with status (new → contacted → quoted → won/lost), priority, assignee, internal notes, CSV export |
+| Orders | Order status and CSV export |
+| Quotations | Build a quote from the product catalogue, set validity, print/PDF from browser |
+| Website Content | Edit **all** site text, product catalogue, founders, cities, FAQs, contact details, images, SEO text and legal labels — changes publish instantly |
+| Activity Log | Audit trail of logins, updates, exports, quotes and content edits |
+| Settings | E-commerce ON/OFF, console path, security and deployment status |
+
+Turning e-commerce OFF hides the cart sitewide and swaps "Add to Enquiry" for direct quote buttons.
+
+## Compliance included
+- `/privacy` — DPDP Act 2023 (India) rights, grievance officer, GDPR rights, retention
+- `/terms` — terms of use, quotes, delivery, governing law
+- `/cookies` — strictly necessary session cookie disclosure
+- Cookie notice shown on first visit
+- Explicit privacy-consent checkbox on quote and cart forms, stored with each record
+- `robots.txt` hides the console path; console pages are `noindex`
+
+## Security
+- Email OTP login, 10-minute codes, max 5 attempts, email allowlist
+- Rate limits on login request/verify, enquiries and orders (D1-backed)
+- Signed sessions with `SESSION_SECRET`, hashed OTPs and session tokens in D1
+- Input length limits, HTML stripping, strict field whitelists on admin updates
+- Security headers via `public/_headers` (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy)
+- No secrets in the client bundle
+
+## Deploy (two options)
+
+### Option A — GitHub Actions (recommended)
 1. Push this repo to GitHub.
-2. In Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git → select repo.
-   - Build command: `npm run build`
-   - Build output: `dist`
-   - Or simply deploy with Wrangler: `npm run deploy`
-3. Create the D1 database and apply the schema:
-   ```bash
-   npx wrangler d1 create prado-global-db
-   # copy the returned database_id into wrangler.toml
-   npx wrangler d1 execute prado-global-db --file=./schema.sql --remote
-   ```
-4. Set secrets (optional but recommended for email):
-   ```bash
-   npx wrangler pages secret put RESEND_API_KEY
-   npx wrangler pages secret put NOTIFY_EMAIL
-   ```
-5. Add a custom domain `pradoglobal.in` in Pages → Custom Domains.
+2. Add repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+3. Every push to `main`/`master` builds and deploys automatically (`.github/workflows/deploy.yml`).
 
-## SEO / AEO / GEO
-- Per-page meta titles/descriptions via the `SEO` component.
-- JSON-LD Organization + ItemList structured data.
-- `public/llms.txt` for AI/LLM discoverability (AEO/GEO).
-- `public/sitemap.xml` and `robots.txt`.
-- Semantic HTML, fast static delivery on Cloudflare's global edge.
+### Option B — Wrangler
+```bash
+bash scripts/setup.sh     # creates D1, applies schema, sets secrets
+npm run deploy
+```
 
-## Admin panel
-Visit `/admin` (password `prado2026` locally, change via `ADMIN_PASSWORD` secret on the server). Manage enquiries, orders, statuses, and view site settings. The **Settings** tab has an ON/OFF switch for the e-commerce enquiry cart — turning it off hides the cart sitewide and shows direct "Request Quote" buttons instead.
+Then add the custom domain `pradoglobal.in` in Cloudflare Pages → Custom Domains.
 
-## Content source
-All text content was extracted from the original https://pradoglobal.in/ Canva site and is centralized in `src/data/site.ts` for easy editing.
+D1 database name: `prado-global-db`. Schema: `schema.sql`. Build: `npm run build`, output: `dist`.
+
+## Stack
+React + TypeScript + Vite · Cloudflare Pages Functions + D1 · Resend (optional email) · JSON-LD, llms.txt, sitemap.xml.
