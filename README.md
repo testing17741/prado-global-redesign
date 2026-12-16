@@ -54,8 +54,9 @@ Turning e-commerce OFF hides the cart sitewide and swaps "Add to Enquiry" for di
 
 ### Option A — GitHub Actions (recommended)
 1. Push this repo to GitHub.
-2. Add repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
-3. Every push to `main`/`master` builds and deploys automatically (`.github/workflows/deploy.yml`).
+2. Copy `docs/deploy-workflow.yml` to `.github/workflows/deploy.yml` in the repo (the pushing token here does not have the `workflow` scope, so it is kept as a template).
+3. Add repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+4. Every push to `main`/`master` builds and deploys automatically.
 
 ### Option B — Wrangler
 ```bash
