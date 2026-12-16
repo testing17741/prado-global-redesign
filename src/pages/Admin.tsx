@@ -9,6 +9,7 @@ import {
   serverLogin, fetchServerData, updateServerStatus,
   type Lead, type Order,
 } from "../lib/store";
+import { useEcommerce, setEcommerceEnabled } from "../lib/settings";
 
 const PASSWORD_KEY = "prado_admin_auth";
 
@@ -22,6 +23,7 @@ export default function Admin() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [selected, setSelected] = useState<Lead | Order | null>(null);
+  const ecom = useEcommerce();
 
   const refresh = async () => {
     const server = await fetchServerData();
@@ -161,6 +163,23 @@ export default function Admin() {
                 <div><strong>Email:</strong> info@pradoglobal.in</div>
                 <div><strong>Phone:</strong> +91 98765 43210</div>
                 <div><strong>Developed by:</strong> <a href="https://esitesz.com" target="_blank" rel="noreferrer" className="text-green">esitesz.com</a></div>
+              </div>
+              <div style={{ marginTop: 28, padding: 20, borderRadius: 12, border: "1px solid #e5ebe8", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div>
+                  <strong style={{ color: "var(--green-deep)" }}>E-commerce / Enquiry Cart</strong>
+                  <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 4 }}>
+                    Turn off to hide the cart and show direct "Request Quote" buttons everywhere.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setEcommerceEnabled(!ecom)}
+                  style={{
+                    border: "none", borderRadius: 30, padding: "9px 20px", cursor: "pointer", fontWeight: 700, fontSize: 13,
+                    background: ecom ? "var(--green)" : "#c0392b", color: "#fff",
+                  }}
+                >
+                  {ecom ? "ON" : "OFF"}
+                </button>
               </div>
               <div className="alert alert-success" style={{ marginTop: 24 }}>Production backend: Cloudflare Pages Functions + D1 + Resend email notifications.</div>
             </div>

@@ -40,6 +40,26 @@ export default function Contact() {
           <div className="form-card reveal"><LeadForm /></div>
         </div>
       </section>
+
+      {/* FAQ */}
+      <section className="section bg-cream">
+        <div className="container" style={{ maxWidth: 820 }}>
+          <div className="center reveal"><div className="eyebrow">Before You Reach Out</div><h2 className="section-title">Frequently asked questions</h2></div>
+          <div className="mt-16">
+            {[
+              ["What details should I include in my enquiry?", "Material type, grade, approximate quantity, site location and required timeline. Don't worry if you don't have everything — we'll help you figure it out."],
+              ["How fast will I get a response?", "Our team typically responds within 24 hours on working days."],
+              ["Can I request more than one material?", "Yes. List all materials in the message box or use the enquiry cart to add multiple products."],
+              ["Do you supply for small projects?", "Absolutely. We work with projects of all sizes across India."],
+            ].map(([q, a]) => (
+              <details className="card reveal" key={q} style={{ padding: 22, marginBottom: 12 }}>
+                <summary style={{ cursor: "pointer", fontWeight: 700, color: "var(--green-deep)" }}>{q}</summary>
+                <p style={{ color: "var(--muted)", marginTop: 12, lineHeight: 1.7 }}>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

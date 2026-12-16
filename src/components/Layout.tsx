@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { site } from "../data/site";
+import { useEcommerce } from "../lib/settings";
 
 export function SEO({
   title,
@@ -84,6 +85,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const ecom = useEcommerce();
   const loc = useLocation();
 
   useEffect(() => {
@@ -128,10 +130,15 @@ export default function Layout({ children }: { children: ReactNode }) {
                 {l.label}
               </Link>
             ))}
-            <Link to="/cart" className="quote-btn" style={{ position: "relative" }}>
-              Cart
-              {cartCount > 0 && <span className="cart-dot">{cartCount}</span>}
-            </Link>
+            {ecom && (
+              <Link to="/cart" className="quote-btn" style={{ position: "relative" }}>
+                Cart
+                {cartCount > 0 && <span className="cart-dot">{cartCount}</span>}
+              </Link>
+            )}
+            {!ecom && (
+              <Link to="/contact" className="quote-btn">Get a Quote</Link>
+            )}
           </nav>
           <button
             className="mobile-menu-btn"
@@ -171,10 +178,25 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
             <div>
               <h4>Get in Touch</h4>
-              <div style={{ fontSize: 14, lineHeight: 2 }}>
-                <div><Mail size={14} style={{ marginRight: 8, color: "var(--gold)" }} />{site.email}</div>
-                <div><Phone size={14} style={{ marginRight: 8, color: "var(--gold)" }} />{site.phone}</div>
-                <div><MapPin size={14} style={{ marginRight: 8, color: "var(--gold)" }} />PAN-India Reach</div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                <a
+                  href={`mailto:${site.email}`}
+                  style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}
+                >
+                  <Mail size={16} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                  <span>{site.email}</span>
+                </a>
+                <a
+                  href={`tel:${site.phone.replace(/\s/g, "")}`}
+                  style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}
+                >
+                  <Phone size={16} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                  <span>{site.phone}</span>
+                </a>
+                <div style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}>
+                  <MapPin size={16} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                  <span>PAN-India Reach</span>
+                </div>
               </div>
               <Link to="/contact" className="btn btn-primary mt-16" style={{ fontSize: 13, padding: "11px 18px" }}>
                 Request a Quote <ArrowRight size={15} />

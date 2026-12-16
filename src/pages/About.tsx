@@ -60,9 +60,14 @@ export default function About() {
           <div className="center reveal"><div className="eyebrow">Our Leadership</div><h2 className="section-title">The people behind Prado Global</h2></div>
           <div className="grid-2 mt-16" style={{ maxWidth: 760, margin: "40px auto 0" }}>
             {founders.map((f) => (
-              <div className="card feature-card center reveal" key={f.name} style={{ padding: 36 }}>
-                <div style={{ width: 74, height: 74, borderRadius: "50%", background: "linear-gradient(135deg,var(--green),#047450)", color: "#fff", display: "grid", placeItems: "center", fontSize: 28, fontFamily: "Manrope", fontWeight: 800, margin: "0 auto 18px" }}>{f.name.charAt(0)}</div>
-                <h3>{f.name}</h3>
+              <div className="card center reveal" key={f.name} style={{ padding: 36 }}>
+                <img
+                  src={f.image}
+                  alt={f.name}
+                  style={{ width: 100, height: 100, borderRadius: "50%", objectFit: "cover", margin: "0 auto 18px", border: "3px solid var(--gold)" }}
+                  loading="lazy"
+                />
+                <h3 style={{ fontSize: 20 }}>{f.name}</h3>
                 <p className="text-gold" style={{ fontWeight: 700 }}>{f.role}</p>
               </div>
             ))}
@@ -79,6 +84,48 @@ export default function About() {
                 <div className="feature-icon">{icons[w.icon]}</div>
                 <h3>{w.title}</h3>
                 <p>{w.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MISSION / VISION */}
+      <section className="section">
+        <div className="container">
+          <div className="grid-2">
+            <div className="card feature-card reveal" style={{ padding: 36 }}>
+              <div className="eyebrow">Our Mission</div>
+              <h3 style={{ fontSize: 24, marginBottom: 12 }}>Build with integrity</h3>
+              <p style={{ lineHeight: 1.8 }}>
+                To supply construction materials that builders can trust — tested, certified and delivered on time — while keeping quality and customer care at the heart of everything we do.
+              </p>
+            </div>
+            <div className="card feature-card reveal" style={{ padding: 36 }}>
+              <div className="eyebrow">Our Vision</div>
+              <h3 style={{ fontSize: 24, marginBottom: 12 }}>Nationwide excellence</h3>
+              <p style={{ lineHeight: 1.8 }}>
+                To be India's most dependable construction materials partner, expanding our plant network to every major region and setting the benchmark for service and reliability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* JOURNEY */}
+      <section className="section bg-cream">
+        <div className="container">
+          <div className="center reveal"><div className="eyebrow">Our Journey</div><h2 className="section-title">A decade of building trust</h2></div>
+          <div className="grid-3 mt-16">
+            {[
+              ["10+ Years", "Experience", "A decade of serving construction projects across India."],
+              ["50+ Projects", "Delivered", "From small builds to large-scale developments."],
+              ["18 Cities", "Plant Network", "Strategically positioned RMC plants nationwide."],
+            ].map(([v, t, d]) => (
+              <div className="card feature-card reveal center" key={t}>
+                <div style={{ fontSize: 36, fontFamily: "Manrope", fontWeight: 800, color: "var(--green)" }}>{v}</div>
+                <h3 style={{ marginTop: 8 }}>{t}</h3>
+                <p>{d}</p>
               </div>
             ))}
           </div>

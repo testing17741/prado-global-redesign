@@ -2,8 +2,11 @@ import { Check, ShoppingCart, Plus } from "lucide-react";
 import { SEO } from "../components/Layout";
 import { services } from "../data/site";
 import { getCart, saveCart } from "../lib/store";
+import { Link } from "react-router-dom";
+import { useEcommerce } from "../lib/settings";
 
 export default function Products() {
+  const ecom = useEcommerce();
   function addToCart(p: (typeof services)[number]) {
     const cart = getCart();
     const found = cart.find((c) => c.id === p.id);
@@ -63,13 +66,72 @@ export default function Products() {
                     <div style={{ fontWeight: 800, color: "var(--green)" }}>{p.priceLabel}</div>
                     <div style={{ fontSize: 11, color: "var(--muted)" }}>{p.unit}</div>
                   </div>
-                  <button id={`add-${p.id}`} className="btn btn-green" style={{ fontSize: 13, padding: "10px 14px" }} onClick={() => addToCart(p)}>
-                    <ShoppingCart size={15} /> Add to Enquiry
-                  </button>
+                  {ecom ? (
+                    <button id={`add-${p.id}`} className="btn btn-green" style={{ fontSize: 13, padding: "10px 14px" }} onClick={() => addToCart(p)}>
+                      <ShoppingCart size={15} /> Add to Enquiry
+                    </button>
+                  ) : (
+                    <Link to="/contact" className="btn btn-green" style={{ fontSize: 13, padding: "10px 14px" }}>
+                      Request Quote
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* SPECIFICATIONS */}
+      <section className="section bg-cream">
+        <div className="container">
+          <div className="center reveal">
+            <div className="eyebrow">At a Glance</div>
+            <h2 className="section-title">Product specifications</h2>
+            <p className="section-sub" style={{ margin: "16px auto 0" }}>
+              A quick comparison to help you plan. Final specifications are confirmed in your quote.
+            </p>
+          </div>
+          <div className="card reveal mt-16" style={{ overflowX: "auto" }}>
+            <table className="table">
+              <thead>
+                <tr><th>Product</th><th>Key Specification</th><th>Best For</th><th>Availability</th></tr>
+              </thead>
+              <tbody>
+                <tr><td style={{ fontWeight: 700 }}>Ready Mix Concrete</td><td>M10 – M70 grades</td><td>Foundations, slabs, structural work</td><td>18 plant cities</td></tr>
+                <tr><td style={{ fontWeight: 700 }}>AAC Blocks</td><td>Lightweight, fire resistant</td><td>Walls, insulation, fast builds</td><td>PAN-India</td></tr>
+                <tr><td style={{ fontWeight: 700 }}>River Sand</td><td>Washed & properly graded</td><td>Plastering, masonry, mortar</td><td>PAN-India</td></tr>
+                <tr><td style={{ fontWeight: 700 }}>Ready Mix Plaster</td><td>Pre-mixed, consistent finish</td><td>Interior & exterior walls</td><td>PAN-India</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* QUALITY */}
+      <section className="section">
+        <div className="container">
+          <div className="grid-2 reveal" style={{ alignItems: "center", gap: 60 }}>
+            <img
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80"
+              alt="Quality construction materials"
+              style={{ width: "100%", borderRadius: 20, boxShadow: "0 24px 60px rgba(3,79,50,.15)" }}
+              loading="lazy"
+            />
+            <div>
+              <div className="eyebrow">Quality Assurance</div>
+              <h2 className="section-title">Tested. Certified. Trusted.</h2>
+              <p className="section-sub">
+                Every product is tested and certified to meet international standards. From raw material selection to final dispatch, quality checks are built into every step.
+              </p>
+              <div style={{ marginTop: 24, lineHeight: 2 }}>
+                <div>✓ 100% quality assured</div>
+                <div>✓ Batch-level test records</div>
+                <div>✓ On-time delivery, every time</div>
+                <div>✓ 50+ projects delivered</div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -78,7 +140,11 @@ export default function Products() {
           <Plus size={36} color="var(--gold-light)" style={{ marginBottom: 16 }} />
           <h2>Need a different material?</h2>
           <p>Tell us what you need — we'll source it for you.</p>
-          <a href="/cart" className="btn btn-primary mt-16">View Enquiry Cart</a>
+          {ecom ? (
+            <Link to="/cart" className="btn btn-primary mt-16">View Enquiry Cart</Link>
+          ) : (
+            <Link to="/contact" className="btn btn-primary mt-16">Request a Quote</Link>
+          )}
         </div>
       </section>
     </>

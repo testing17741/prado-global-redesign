@@ -111,26 +111,18 @@ export default function Home() {
       {/* RMC PLANTS */}
       <section className="section">
         <div className="container">
-          <div className="grid-2" style={{ alignItems: "center", gap: 60 }}>
-            <div className="reveal">
-              <div className="eyebrow">Our RMC Plant Locations</div>
-              <h2 className="section-title">Strategically positioned. Nationwide reach.</h2>
-              <p className="section-sub">
-                Our Ready-Mix Concrete plants are established across major metropolitan cities in India, with ongoing expansion to strengthen our nationwide presence.
-              </p>
-              <div style={{ marginTop: 26 }}>
-                {rmcPlants.map((p) => <span className="map-pin" key={p}><MapPinned size={13} color="var(--gold)" />{p}</span>)}
-              </div>
-              <Link to="/locations" className="btn btn-green mt-16">View All Locations <ArrowRight size={17} /></Link>
-            </div>
-            <div className="reveal">
-              <img
-                src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80"
-                alt="RMC plant operations"
-                style={{ width: "100%", borderRadius: 20, boxShadow: "0 24px 60px rgba(3,79,50,.15)" }}
-                loading="lazy"
-              />
-            </div>
+          <div className="reveal center" style={{ maxWidth: 820, margin: "0 auto" }}>
+            <div className="eyebrow">Our RMC Plant Locations</div>
+            <h2 className="section-title">Strategically positioned. Nationwide reach.</h2>
+            <p className="section-sub" style={{ margin: "16px auto 0" }}>
+              Our Ready-Mix Concrete plants are established across major metropolitan cities in India, with ongoing expansion to strengthen our nationwide presence.
+            </p>
+          </div>
+          <div className="reveal" style={{ marginTop: 32 }}>
+            {rmcPlants.map((p) => <span className="map-pin" key={p}><MapPinned size={13} color="var(--gold)" />{p}</span>)}
+          </div>
+          <div className="reveal center mt-16">
+            <Link to="/locations" className="btn btn-green">View All Locations <ArrowRight size={17} /></Link>
           </div>
         </div>
       </section>
@@ -144,11 +136,14 @@ export default function Home() {
           </div>
           <div className="grid-2 mt-16" style={{ maxWidth: 760, margin: "40px auto 0" }}>
             {founders.map((f) => (
-              <div className="card feature-card center reveal" key={f.name} style={{ padding: 36 }}>
-                <div style={{ width: 70, height: 70, borderRadius: "50%", background: "linear-gradient(135deg,var(--green),#047450)", color: "#fff", display: "grid", placeItems: "center", fontSize: 26, fontFamily: "Manrope", fontWeight: 800, margin: "0 auto 18px" }}>
-                  {f.name.charAt(0)}
-                </div>
-                <h3>{f.name}</h3>
+              <div className="card center reveal" key={f.name} style={{ padding: 36 }}>
+                <img
+                  src={f.image}
+                  alt={f.name}
+                  style={{ width: 96, height: 96, borderRadius: "50%", objectFit: "cover", margin: "0 auto 18px", border: "3px solid var(--gold)" }}
+                  loading="lazy"
+                />
+                <h3 style={{ fontSize: 20 }}>{f.name}</h3>
                 <p style={{ color: "var(--gold)", fontWeight: 700 }}>{f.role}</p>
               </div>
             ))}

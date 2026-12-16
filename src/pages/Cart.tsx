@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { Minus, Plus, Trash2, CheckCircle2, Loader2 } from "lucide-react";
 import { SEO } from "../components/Layout";
 import { getCart, saveCart, submitOrder, type CartItem } from "../lib/store";
+import { useEcommerce } from "../lib/settings";
 
 export default function Cart() {
+  const ecom = useEcommerce();
   const [items, setItems] = useState<CartItem[]>([]);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
@@ -42,7 +44,13 @@ export default function Cart() {
         <div className="container">
           <div className="eyebrow">Your Enquiry</div>
           <h1 className="section-title">Enquiry Cart</h1>
-          {state === "done" ? (
+          {!ecom ? (
+            <div className="card" style={{ padding: 60, textAlign: "center", marginTop: 30 }}>
+              <h2 style={{ fontSize: 24, marginBottom: 10 }}>Enquiry cart is currently disabled</h2>
+              <p style={{ color: "var(--muted)" }}>Please use the quote form and our team will assist you with pricing.</p>
+              <Link to="/contact" className="btn btn-green mt-16">Request a Quote</Link>
+            </div>
+          ) : state === "done" ? (
             <div className="alert alert-success" style={{ maxWidth: 700, marginTop: 30, padding: 40 }}>
               <CheckCircle2 size={36} style={{ marginBottom: 14 }} />
               <h2 style={{ fontSize: 26, marginBottom: 8 }}>Enquiry submitted!</h2>

@@ -69,7 +69,7 @@ export const services: Product[] = [
     price: null,
     priceLabel: "Request Quote",
     image:
-      "https://images.unsplash.com/photo-1615789298398-d7c4a7f2a3a9?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "ready-mix-plaster",
@@ -143,6 +143,14 @@ export const whyUs = [
 ];
 
 export const founders = [
-  { name: "Prajeet Rajan", role: "Founder & CEO" },
-  { name: "Abhyudaya Das", role: "Founder & Director" },
+  {
+    name: "Prajeet Rajan",
+    role: "Founder & CEO",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+  },
+  {
+    name: "Abhyudaya Das",
+    role: "Founder & Director",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+  },
 ];
