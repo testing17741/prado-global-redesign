@@ -1,6 +1,7 @@
 import { MapPinned, Truck, ShieldCheck, Clock, Globe2, Phone, MessageCircle, Navigation, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SEO } from "../components/Layout";
+import OfficeCard from "../components/OfficeCard";
 import { useContent } from "../lib/content";
 
 const icons: Record<string, React.ReactNode> = {
@@ -44,19 +45,7 @@ export default function Locations() {
       </section>
 
       <section className="section">
-        <div className="container">
-          <div className="card hq-card reveal">
-            <div>
-              <div className="eyebrow">Headquarters</div>
-              <h2 style={{ fontSize: 24, color: "var(--green-deep)", margin: "10px 0 8px" }}>Prado Global LLP · Mumbai</h2>
-              <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>{site.address}</p>
-            </div>
-            <div className="hq-actions">
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`} target="_blank" rel="noreferrer noopener" className="btn btn-dark-outline"><Navigation size={15} /> Get directions</a>
-              <a href={`mailto:${site.email}`} className="map-link">{site.email}</a>
-            </div>
-          </div>
-        </div>
+        <div className="container"><OfficeCard /></div>
       </section>
 
       <section className="section bg-cream">

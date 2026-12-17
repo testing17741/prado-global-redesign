@@ -1,23 +1,13 @@
-import { useState } from "react";
-import { Mail, Phone, MapPin, Clock, MessageCircle, Navigation, Copy, Check } from "lucide-react";
+import { Mail, Phone, Clock, MessageCircle } from "lucide-react";
 import { SEO } from "../components/Layout";
 import LeadForm from "../components/LeadForm";
+import OfficeCard from "../components/OfficeCard";
 import { useContent } from "../lib/content";
 
 export default function Contact() {
   const { content } = useContent();
   const c = content.contact;
   const site = content.site;
-  const [copied, setCopied] = useState(false);
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`;
-
-  async function copyAddress() {
-    try {
-      await navigator.clipboard.writeText(site.address);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch { /* clipboard unavailable */ }
-  }
 
   return (
     <>
@@ -55,30 +45,7 @@ export default function Contact() {
                   </div>
                 </div>
               ))}
-
-              <div className="card address-card">
-                <div className="address-main">
-                  <div className="feature-icon" style={{ margin: 0 }}><MapPin size={20} /></div>
-                  <div>
-                    <div className="contact-label">Registered office</div>
-                    <h3>Prado Global LLP</h3>
-                    <p>{site.address}</p>
-                    <div className="address-actions">
-                      <a href={directions} target="_blank" rel="noreferrer noopener" className="btn btn-dark-outline"><Navigation size={14} /> Get directions</a>
-                      <button type="button" className="btn btn-dark-outline" onClick={copyAddress}>
-                        {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy address"}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                <iframe
-                  className="address-map"
-                  title="Prado Global LLP registered office on map"
-                  src={`https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&z=14&output=embed`}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
+              <OfficeCard compact />
             </div>
           </div>
           <div className="form-card reveal">

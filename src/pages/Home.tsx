@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, Tag, MapPinned, Headphones, Award, ArrowRight, Check, Phone, MessageCircle, Navigation } from "lucide-react";
+import { ShieldCheck, Truck, Tag, MapPinned, Headphones, Award, ArrowRight, Check } from "lucide-react";
 import { SEO } from "../components/Layout";
 import LeadForm from "../components/LeadForm";
+import OfficeCard from "../components/OfficeCard";
 import { useContent } from "../lib/content";
 
 const icons: Record<string, React.ReactNode> = {
@@ -124,20 +125,7 @@ export default function Home() {
       </section>
 
       <section className="section hq-section">
-        <div className="container">
-          <div className="card hq-card reveal">
-            <div>
-              <div className="eyebrow">Registered office</div>
-              <h2 style={{ fontSize: 26, color: "var(--green-deep)", margin: "10px 0 8px" }}>Mumbai, Maharashtra — supplying all over India</h2>
-              <p style={{ color: "var(--muted)", lineHeight: 1.7, maxWidth: 640 }}>{site.address}</p>
-            </div>
-            <div className="hq-actions">
-              <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="btn btn-green"><Phone size={16} /> {site.phone}</a>
-              <a href={site.whatsapp} target="_blank" rel="noreferrer noopener" className="btn btn-dark-outline"><MessageCircle size={16} /> WhatsApp</a>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`} target="_blank" rel="noreferrer noopener" className="btn btn-dark-outline"><Navigation size={15} /> Get directions</a>
-            </div>
-          </div>
-        </div>
+        <div className="container"><OfficeCard /></div>
       </section>
 
       <section className="section bg-cream">

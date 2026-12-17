@@ -253,16 +253,17 @@ a.map-pin:hover { border-color: var(--gold); box-shadow: 0 8px 22px rgba(3,79,50
 .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 .contact-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 
-.address-card { display: grid; grid-template-columns: 1fr 280px; padding: 0; overflow: hidden; margin-top: 14px; }
-.address-main { display: flex; gap: 18px; padding: 24px; }
-.address-main h3 { font-size: 20px; color: var(--green-deep); margin: 5px 0 8px; }
-.address-main p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 440px; }
-.address-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-.address-actions .btn { padding: 10px 15px; font-size: 12px; border-radius: 9px; }
-.address-map { width: 100%; height: 100%; min-height: 230px; border: 0; background: #eef2f0; display: block; }
-
-.hq-card { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 34px; }
-.hq-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; flex-shrink: 0; }
+.office-card { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 22px; padding: 26px; }
+.office-icon {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: rgba(211,165,66,.16); color: var(--green); flex-shrink: 0;
+}
+.office-copy h2 { font-size: 20px; color: var(--green-deep); margin: 6px 0 7px; }
+.office-copy p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 520px; }
+.office-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; flex-shrink: 0; }
+.office-actions .btn { padding: 10px 14px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
+.office-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--green); white-space: nowrap; }
+.office-link:hover { color: var(--gold); }
 
 .founder-card { padding: 32px; }
 .founder-photo-wrap { width: 112px; height: 112px; margin: 0 auto 16px; border-radius: 50%; padding: 4px; border: 2px solid var(--gold); overflow: hidden; }
@@ -295,15 +296,12 @@ a.map-pin:hover { border-color: var(--gold); box-shadow: 0 8px 22px rgba(3,79,50
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .nav a.header-call { align-self: flex-start; }
   .nav.open .header-call { padding: 6px 14px 6px 6px; }
-  .hq-card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; }
-  .hq-actions { flex-direction: row; flex-wrap: wrap; }
+  .office-card { grid-template-columns: 1fr; gap: 14px; padding: 22px; }
+  .office-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .quick-contact { right: 14px; bottom: 14px; gap: 8px; }
   .qc-btn { width: 46px; height: 46px; }
   .qc-label { display: none; }
   .plant-card { padding: 22px; }
-  .address-card { grid-template-columns: 1fr; }
-  .address-main { padding: 20px; }
-  .address-map { min-height: 190px; height: 190px; }
   .admin-side { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; height: 100vh; height: 100dvh; transform: translateX(-100%); transition: transform .25s ease; z-index: 120; overscroll-behavior: contain; }
   .admin-side.open { transform: none; }
   .admin-close, .admin-menu-btn { display: block; }

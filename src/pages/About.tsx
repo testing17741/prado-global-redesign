@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck, Truck, Tag, MapPinned, Headphones, Award } from "lucide-react";
 import { SEO } from "../components/Layout";
+import OfficeCard from "../components/OfficeCard";
 import { useContent } from "../lib/content";
 
 const icons: Record<string, React.ReactNode> = {
@@ -35,18 +36,7 @@ export default function About() {
       </section>
 
       <section className="section hq-section">
-        <div className="container">
-          <div className="card hq-card reveal">
-            <div>
-              <div className="eyebrow">Registered office</div>
-              <p style={{ color: "var(--muted)", lineHeight: 1.7, marginTop: 10 }}>{site.address}</p>
-            </div>
-            <div className="hq-actions">
-              <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="btn btn-green">{site.phone}</a>
-              <a href={`mailto:${site.email}`} className="map-link">{site.email}</a>
-            </div>
-          </div>
-        </div>
+        <div className="container"><OfficeCard /></div>
       </section>
 
       <section className="section bg-cream">
