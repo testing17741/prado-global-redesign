@@ -11,6 +11,7 @@
     "deploy": "npm run build && wrangler pages deploy ./dist"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "lucide-react": "^1.93.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -22,6 +23,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vercel/node": "^41.0.2",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
     "tailwindcss": "^4.3.5",
