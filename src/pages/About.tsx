@@ -58,7 +58,6 @@ export default function About() {
                 <div className="founder-photo-wrap">
                   <img src={f.image} alt={f.name} loading="lazy" />
                 </div>
-                <span className="founder-chip">Leadership</span>
                 <h3 style={{ fontSize: 20 }}>{f.name}</h3>
                 <p className="text-gold" style={{ fontWeight: 700 }}>{f.role}</p>
                 <p className="card-meta" style={{ justifyContent: "center" }}><MapPinned size={13} /> Mumbai, Maharashtra</p>

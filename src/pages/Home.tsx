@@ -134,7 +134,7 @@ export default function Home() {
             <div className="hq-actions">
               <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="btn btn-green"><Phone size={16} /> {site.phone}</a>
               <a href={site.whatsapp} target="_blank" rel="noreferrer noopener" className="btn btn-dark-outline"><MessageCircle size={16} /> WhatsApp</a>
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`} target="_blank" rel="noreferrer noopener" className="map-link"><Navigation size={15} /> View on Maps</a>
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`} target="_blank" rel="noreferrer noopener" className="btn btn-dark-outline"><Navigation size={15} /> Get directions</a>
             </div>
           </div>
         </div>
@@ -152,7 +152,6 @@ export default function Home() {
                 <div className="founder-photo-wrap">
                   <img src={f.image} alt={f.name} loading="lazy" />
                 </div>
-                <span className="founder-chip">Leadership</span>
                 <h3 style={{ fontSize: 20 }}>{f.name}</h3>
                 <p style={{ color: "var(--gold)", fontWeight: 700 }}>{f.role}</p>
                 <p className="card-meta" style={{ justifyContent: "center" }}><MapPinned size={13} /> Mumbai, Maharashtra</p>

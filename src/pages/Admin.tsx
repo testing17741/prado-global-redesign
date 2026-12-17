@@ -213,7 +213,17 @@ export default function Admin() {
             <button className="admin-menu-btn" onClick={() => setSidebar(true)} aria-label="Open menu"><Menu size={22} /></button>
             <div className="admin-topbar-title">
               <h1>{tabs.find((t) => t.id === tab)?.label}</h1>
-              <span>Signed in as {email || "admin"}</span>
+              <span>Prado Global LLP · Operations Console</span>
+            </div>
+            <div className="admin-user" title={email}>
+              <span className="admin-user-avatar">{(email || "A").charAt(0).toUpperCase()}</span>
+              <span className="admin-user-info">
+                <span className="admin-user-email">{email || "admin"}</span>
+                <span className={`admin-role-badge ${isSuper ? "super" : "team"}`}>
+                  {isSuper ? <ShieldCheck size={11} /> : <Users size={11} />}
+                  {isSuper ? "Super Admin" : "Team Member"}
+                </span>
+              </span>
             </div>
             <div className="admin-topbar-actions">
               <button className="btn btn-dark-outline" onClick={() => { load(); refreshContent(); }}><RefreshCw size={15} /> <span className="hide-sm">Refresh</span></button>

@@ -52,7 +52,7 @@ export default function Locations() {
               <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>{site.address}</p>
             </div>
             <div className="hq-actions">
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`} target="_blank" rel="noreferrer noopener" className="btn btn-green"><Navigation size={15} /> View on Maps</a>
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`} target="_blank" rel="noreferrer noopener" className="btn btn-dark-outline"><Navigation size={15} /> Get directions</a>
               <a href={`mailto:${site.email}`} className="map-link">{site.email}</a>
             </div>
           </div>
@@ -75,13 +75,13 @@ export default function Locations() {
                 <div className="card-links">
                   <Link to="/contact" className="btn btn-green" style={{ fontSize: 12, padding: "9px 14px" }}>Get a quote</Link>
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${city}, India`)}`}
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${city}, India`)}`}
                     target="_blank"
                     rel="noreferrer noopener"
                     className="btn btn-dark-outline"
                     style={{ fontSize: 12, padding: "9px 14px" }}
                   >
-                    <Navigation size={13} /> Map
+                    <Navigation size={13} /> Directions
                   </a>
                 </div>
               </div>

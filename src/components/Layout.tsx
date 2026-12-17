@@ -126,7 +126,11 @@ export default function Layout({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="header-call" aria-label={`Call ${site.phone}`}>
-              <Phone size={15} /> <span>{site.phone}</span>
+              <span className="header-call-icon"><Phone size={16} /></span>
+              <span className="header-call-text">
+                <span className="header-call-label">Call us today</span>
+                <span className="header-call-number">{site.phone}</span>
+              </span>
             </a>
             {ecom ? (
               <Link to="/cart" className="quote-btn" style={{ position: "relative" }}>
@@ -179,13 +183,13 @@ export default function Layout({ children }: { children: ReactNode }) {
                   <span>{site.phone}</span>
                 </a>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`}
                   target="_blank"
                   rel="noreferrer noopener"
                   style={{ display: "flex", alignItems: "flex-start", gap: 11, fontSize: 14, lineHeight: 1.6 }}
                 >
                   <MapPin size={16} style={{ color: "var(--gold)", flexShrink: 0, marginTop: 2 }} />
-                  <span>{site.address}<br /><span style={{ color: "var(--gold-light)", fontWeight: 700 }}>View on Google Maps ↗</span></span>
+                  <span>{site.address}<br /><span style={{ color: "var(--gold-light)", fontWeight: 700 }}>Get directions ↗</span></span>
                 </a>
                 <a
                   href={site.whatsapp || `https://wa.me/${site.phone.replace(/[^\d]/g, "")}`}

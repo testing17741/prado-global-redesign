@@ -30,7 +30,7 @@ export default function Contact() {
                   icon: <MapPin size={20} />,
                   label: "Registered office",
                   value: content.site.address,
-                  href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content.site.address)}`,
+                  href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(content.site.address)}`,
                 },
                 {
                   icon: <MessageCircle size={20} />,
@@ -67,11 +67,11 @@ export default function Contact() {
             </div>
             <a
               className="map-link"
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(content.site.address)}`}
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(content.site.address)}`}
               target="_blank"
               rel="noreferrer noopener"
             >
-              <Navigation size={15} /> View registered office on Google Maps
+              <Navigation size={15} /> Get directions to registered office
             </a>
           </div>
         </div>
