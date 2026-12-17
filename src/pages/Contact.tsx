@@ -1,13 +1,13 @@
-import { Mail, Phone, Clock, MessageCircle } from "lucide-react";
+import { Mail, Phone, Clock, MessageCircle, MapPin, ArrowUpRight } from "lucide-react";
 import { SEO } from "../components/Layout";
 import LeadForm from "../components/LeadForm";
-import OfficeCard from "../components/OfficeCard";
 import { useContent } from "../lib/content";
 
 export default function Contact() {
   const { content } = useContent();
   const c = content.contact;
   const site = content.site;
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`;
 
   return (
     <>
@@ -37,33 +37,29 @@ export default function Contact() {
                 },
                 { icon: <Clock size={20} />, label: "Support hours", value: c.hours },
               ].map((x) => (
-                <div className="card feature-card" key={x.label} style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 14, padding: 20 }}>
+                <div className="card feature-card contact-item" key={x.label}>
                   <div className="feature-icon" style={{ margin: 0 }}>{x.icon}</div>
                   <div>
                     <div className="contact-label">{x.label}</div>
-                    {x.href ? <a href={x.href} style={{ fontWeight: 700, color: "var(--green-deep)" }}>{x.value}</a> : <div style={{ fontWeight: 700, color: "var(--green-deep)" }}>{x.value}</div>}
+                    {x.href ? <a href={x.href} className="contact-value">{x.value}</a> : <div className="contact-value">{x.value}</div>}
                   </div>
                 </div>
               ))}
-              <OfficeCard compact />
+
+              <div className="card feature-card contact-item">
+                <div className="feature-icon" style={{ margin: 0 }}><MapPin size={20} /></div>
+                <div>
+                  <div className="contact-label">Registered office</div>
+                  <div className="contact-value">Prado Global LLP</div>
+                  <p className="contact-address">{site.address}</p>
+                  <a href={directions} target="_blank" rel="noreferrer noopener" className="office-directions">
+                    Get directions <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-          <div className="form-card reveal">
-            <LeadForm />
-            <div className="contact-actions">
-              <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="btn btn-green">
-                <Phone size={16} /> Call {site.phone}
-              </a>
-              <a
-                href={site.whatsapp || `https://wa.me/${site.phone.replace(/[^\d]/g, "")}`}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="btn btn-dark-outline"
-              >
-                <MessageCircle size={16} /> WhatsApp
-              </a>
-            </div>
-          </div>
+          <div className="form-card reveal"><LeadForm /></div>
         </div>
       </section>
 

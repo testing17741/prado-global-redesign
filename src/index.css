@@ -250,20 +250,18 @@ a.map-pin:hover { border-color: var(--gold); box-shadow: 0 8px 22px rgba(3,79,50
 .card-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .map-link { display: inline-flex; align-items: center; gap: 7px; color: var(--gold); font-weight: 700; font-size: 13px; line-height: 1.5; word-break: break-word; }
 .map-link:hover { color: var(--gold-light); }
-.contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 .contact-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.contact-item { display: flex; align-items: flex-start; gap: 18px; padding: 20px; margin-bottom: 14px; }
+.contact-value { font-size: 14px; font-weight: 700; color: var(--green-deep); }
+a.contact-value:hover { color: var(--gold); }
+.contact-address { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 5px; max-width: 420px; }
+.office-directions { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--gold); }
+.office-directions:hover { color: var(--gold-light); }
 
-.office-card { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 22px; padding: 26px; }
-.office-icon {
-  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
-  background: rgba(211,165,66,.16); color: var(--green); flex-shrink: 0;
-}
-.office-copy h2 { font-size: 20px; color: var(--green-deep); margin: 6px 0 7px; }
-.office-copy p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 520px; }
-.office-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; flex-shrink: 0; }
-.office-actions .btn { padding: 10px 14px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
-.office-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--green); white-space: nowrap; }
-.office-link:hover { color: var(--gold); }
+.office-card { display: flex; align-items: center; justify-content: space-between; gap: 26px; padding: 28px; }
+.office-card h2 { font-size: 20px; color: var(--green-deep); margin: 7px 0 8px; }
+.office-card p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 560px; }
+.office-card .btn { flex-shrink: 0; }
 
 .founder-card { padding: 32px; }
 .founder-photo-wrap { width: 112px; height: 112px; margin: 0 auto 16px; border-radius: 50%; padding: 4px; border: 2px solid var(--gold); overflow: hidden; }
@@ -296,8 +294,7 @@ a.map-pin:hover { border-color: var(--gold); box-shadow: 0 8px 22px rgba(3,79,50
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .nav a.header-call { align-self: flex-start; }
   .nav.open .header-call { padding: 6px 14px 6px 6px; }
-  .office-card { grid-template-columns: 1fr; gap: 14px; padding: 22px; }
-  .office-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .office-card { flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; }
   .quick-contact { right: 14px; bottom: 14px; gap: 8px; }
   .qc-btn { width: 46px; height: 46px; }
   .qc-label { display: none; }
