@@ -34,15 +34,34 @@ export default function About() {
         </div>
       </section>
 
+      <section className="section hq-section">
+        <div className="container">
+          <div className="card hq-card reveal">
+            <div>
+              <div className="eyebrow">Registered office</div>
+              <p style={{ color: "var(--muted)", lineHeight: 1.7, marginTop: 10 }}>{site.address}</p>
+            </div>
+            <div className="hq-actions">
+              <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="btn btn-green">{site.phone}</a>
+              <a href={`mailto:${site.email}`} className="map-link">{site.email}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section bg-cream">
         <div className="container">
           <div className="center reveal"><div className="eyebrow">{content.home.foundersEyebrow}</div><h2 className="section-title">The people behind {site.name}</h2></div>
           <div className="grid-2 mt-16" style={{ maxWidth: 760, margin: "40px auto 0" }}>
             {founders.map((f) => (
-              <div className="card center reveal" key={f.name} style={{ padding: 36 }}>
-                <img src={f.image} alt={f.name} style={{ width: 100, height: 100, borderRadius: "50%", objectFit: "cover", margin: "0 auto 18px", border: "3px solid var(--gold)" }} loading="lazy" />
+              <div className="card center founder-card reveal" key={f.name}>
+                <div className="founder-photo-wrap">
+                  <img src={f.image} alt={f.name} loading="lazy" />
+                </div>
+                <span className="founder-chip">Leadership</span>
                 <h3 style={{ fontSize: 20 }}>{f.name}</h3>
                 <p className="text-gold" style={{ fontWeight: 700 }}>{f.role}</p>
+                <p className="card-meta" style={{ justifyContent: "center" }}><MapPinned size={13} /> Mumbai, Maharashtra</p>
               </div>
             ))}
           </div>

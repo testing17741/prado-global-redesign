@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ShieldCheck, Truck, Tag, MapPinned, Headphones, Award, ArrowRight, Check } from "lucide-react";
+import { ShieldCheck, Truck, Tag, MapPinned, Headphones, Award, ArrowRight, Check, Phone, MessageCircle, Navigation } from "lucide-react";
 import { SEO } from "../components/Layout";
 import LeadForm from "../components/LeadForm";
 import { useContent } from "../lib/content";
@@ -29,7 +29,10 @@ export default function Home() {
           description: site.subtitle,
           founders: founders.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.role })),
           areaServed: { "@type": "Country", name: "India" },
-          contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email },
+          telephone: site.phone,
+          address: site.address,
+          contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, telephone: site.phone },
+          sameAs: [site.whatsapp],
         }}
       />
 
@@ -67,6 +70,7 @@ export default function Home() {
                 <div className="service-card-body">
                   <Link to={`/products#${s.id}`}><h3 style={{ transition: "color .2s" }}>{s.name}</h3></Link>
                   <p>{s.description}</p>
+                  <div className="card-meta"><MapPinned size={13} /> {s.availability} · {s.unit}</div>
                   <div className="feature-list">
                     {s.features.map((f) => <span className="feature-chip" key={f}><Check size={11} style={{ display: "inline", marginRight: 4 }} />{f}</span>)}
                   </div>
@@ -107,10 +111,31 @@ export default function Home() {
             <p className="section-sub" style={{ margin: "16px auto 0" }}>{home.rmcSub}</p>
           </div>
           <div className="reveal" style={{ marginTop: 32 }}>
-            {rmcPlants.map((p) => <span className="map-pin" key={p}><MapPinned size={13} color="var(--gold)" />{p}</span>)}
+            {rmcPlants.map((p) => (
+              <Link to={`/locations#${p.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="map-pin" key={p}>
+                <MapPinned size={13} color="var(--gold)" />{p}
+              </Link>
+            ))}
           </div>
           <div className="reveal center mt-16">
             <Link to="/locations" className="btn btn-green">View All Locations <ArrowRight size={17} /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section hq-section">
+        <div className="container">
+          <div className="card hq-card reveal">
+            <div>
+              <div className="eyebrow">Registered office</div>
+              <h2 style={{ fontSize: 26, color: "var(--green-deep)", margin: "10px 0 8px" }}>Mumbai, Maharashtra — supplying all over India</h2>
+              <p style={{ color: "var(--muted)", lineHeight: 1.7, maxWidth: 640 }}>{site.address}</p>
+            </div>
+            <div className="hq-actions">
+              <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="btn btn-green"><Phone size={16} /> {site.phone}</a>
+              <a href={site.whatsapp} target="_blank" rel="noreferrer noopener" className="btn btn-dark-outline"><MessageCircle size={16} /> WhatsApp</a>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`} target="_blank" rel="noreferrer noopener" className="map-link"><Navigation size={15} /> View on Maps</a>
+            </div>
           </div>
         </div>
       </section>
@@ -123,10 +148,14 @@ export default function Home() {
           </div>
           <div className="grid-2 mt-16" style={{ maxWidth: 760, margin: "40px auto 0" }}>
             {founders.map((f) => (
-              <div className="card center reveal" key={f.name} style={{ padding: 36 }}>
-                <img src={f.image} alt={f.name} style={{ width: 96, height: 96, borderRadius: "50%", objectFit: "cover", margin: "0 auto 18px", border: "3px solid var(--gold)" }} loading="lazy" />
+              <div className="card center founder-card reveal" key={f.name}>
+                <div className="founder-photo-wrap">
+                  <img src={f.image} alt={f.name} loading="lazy" />
+                </div>
+                <span className="founder-chip">Leadership</span>
                 <h3 style={{ fontSize: 20 }}>{f.name}</h3>
                 <p style={{ color: "var(--gold)", fontWeight: 700 }}>{f.role}</p>
+                <p className="card-meta" style={{ justifyContent: "center" }}><MapPinned size={13} /> Mumbai, Maharashtra</p>
               </div>
             ))}
           </div>

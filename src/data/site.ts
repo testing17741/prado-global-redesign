@@ -7,12 +7,13 @@ export type Product = {
   features: string[];
   unit: string;
   priceLabel: string;
+  availability: string;
   image: string;
   badge?: string;
 };
 
 export type Content = {
-  site: { name: string; tagline: string; subtitle: string; description: string; email: string; phone: string; address: string; developedBy: string; developedByUrl: string };
+  site: { name: string; tagline: string; subtitle: string; description: string; email: string; phone: string; whatsapp: string; address: string; developedBy: string; developedByUrl: string };
   hero: { eyebrow: string; line1: string; line2: string; sub: string; cta1: string; cta2: string; stats: { value: string; label: string }[] };
   home: { servicesEyebrow: string; servicesTitle: string; servicesSub: string; whyEyebrow: string; whyTitle: string; whySub: string; rmcEyebrow: string; rmcTitle: string; rmcSub: string; foundersEyebrow: string; foundersTitle: string; quoteEyebrow: string; quoteTitle: string; quoteSub: string };
   servicesPage: { eyebrow: string; title: string; sub: string; detailTitle1: string; detailTitle2: string; detailText1: string; detailText2: string; bullets1: string[]; bullets2: string[]; process: { n: string; title: string; desc: string }[]; faqs: { q: string; a: string }[]; ctaTitle: string; ctaSub: string };
@@ -33,10 +34,11 @@ export const defaultContent: Content = {
     name: "Prado Global",
     tagline: "From Earth To Excellence",
     subtitle: "Premium supplier of construction materials across India",
-    description: "Prado Global supplies Ready Mix Concrete, AAC Blocks, River Sand and Ready Mix Plaster across India. Ten years on the job, 50+ projects delivered, and material that shows up when it should.",
+    description: "Prado Global LLP supplies Ready Mix Concrete, AAC Blocks, River Sand and Ready Mix Plaster across India. Ten years on the job, 50+ projects delivered, and material that shows up when it should.",
     email: "info@pradoglobal.in",
-    phone: "+91 98765 43210",
-    address: "India",
+    phone: "+91 7777063593",
+    whatsapp: "https://wa.me/917777063593?text=Hello%20Prado%20Global%2C%20I%20need%20a%20quote%20for%20construction%20material.",
+    address: "405, 4th Floor, Marol Maroshi Rd, Marol, Andheri East, Mumbai, Maharashtra 400059",
     developedBy: "esitesz",
     developedByUrl: "https://esitesz.com",
   },
@@ -161,7 +163,7 @@ export const defaultContent: Content = {
   },
   footer: {
     blurb: "Construction material supplied across India. Built on friendship, driven by the work.",
-    copyright: "All rights reserved.",
+    copyright: "© Prado Global LLP. All rights reserved.",
     privacy: "Privacy Policy",
     terms: "Terms of Use",
     cookies: "Cookie Policy",
@@ -169,26 +171,26 @@ export const defaultContent: Content = {
   catalog: [
     {
       id: "rmc", name: "Ready Mix Concrete", category: "Concrete", tagline: "Mixed to spec, delivered fresh",
-      description: "Concrete batched to your grade and poured fresh at site, with test records for every delivery.",
-      features: ["M10 to M70 Grade", "On-time Delivery", "Quality Certified"], unit: "per cubic meter", priceLabel: "Request Quote",
+      description: "High-quality concrete mixed to precise specifications, delivered fresh to your construction site for optimal performance and durability.",
+      features: ["M10 to M70 Grade", "On-time Delivery", "Quality Certified"], unit: "per cubic meter", priceLabel: "Request Quote", availability: "18 RMC plant cities · site delivery",
       image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80", badge: "Best Seller",
     },
     {
       id: "aac-blocks", name: "AAC Blocks", category: "Blocks", tagline: "Light walls, less load",
-      description: "Autoclaved aerated blocks that are light to handle, good for insulation and resistant to fire.",
-      features: ["Lightweight", "Energy Efficient", "Cost Effective"], unit: "per block", priceLabel: "Request Quote",
+      description: "Lightweight, eco-friendly autoclaved aerated concrete blocks that provide excellent thermal insulation and fire resistance.",
+      features: ["Lightweight", "Energy Efficient", "Cost Effective"], unit: "per block", priceLabel: "Request Quote", availability: "Supplied across India",
       image: "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=900&q=80",
     },
     {
       id: "river-sand", name: "River Sand", category: "Aggregates", tagline: "Washed, graded, clean",
-      description: "Natural river sand, washed and graded for consistent mortar and plaster work.",
-      features: ["Natural Quality", "Properly Graded", "Washed & Clean"], unit: "per ton", priceLabel: "Request Quote",
+      description: "Premium quality natural river sand, thoroughly washed and graded — perfect for all construction and plastering needs.",
+      features: ["Natural Quality", "Properly Graded", "Washed & Clean"], unit: "per ton", priceLabel: "Request Quote", availability: "Supplied across India",
       image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80",
     },
     {
       id: "ready-mix-plaster", name: "Ready Mix Plaster", category: "Plaster", tagline: "Add water, get a clean finish",
-      description: "Pre-mixed plaster for a consistent finish, less waste and a faster day on site.",
-      features: ["Ready to Use", "Consistent Quality", "Time Saving"], unit: "per bag", priceLabel: "Request Quote",
+      description: "Pre-mixed plaster solution ensuring consistent quality, reduced waste and faster application for a smooth, durable finish.",
+      features: ["Ready to Use", "Consistent Quality", "Time Saving"], unit: "per bag", priceLabel: "Request Quote", availability: "Supplied across India",
       image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80", badge: "New",
     },
   ],
@@ -202,7 +204,7 @@ export const defaultContent: Content = {
   ],
   founders: [
     { name: "Prajeet Rajan", role: "Founder & CEO", image: "/founders/prajeet.png" },
-    { name: "Abhyudaya Das", role: "Founder & Director", image: "/founders/abhyudaya.png" },
+    { name: "Abhyudaya Das", role: "Founder & Director", image: "/founders/abhyudaya.jpg" },
   ],
   rmcPlants: [
     "Mumbai Metropolitan Region", "Delhi NCR", "Pune", "Bengaluru", "Hyderabad", "Chennai",

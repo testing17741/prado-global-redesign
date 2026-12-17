@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, MessageCircle, ArrowRight } from "lucide-react";
 import { useContent } from "../lib/content";
 import { useEcommerce } from "../lib/settings";
 import ConsentBanner from "./ConsentBanner";
+import QuickContact from "./QuickContact";
 
 export function SEO({ title, description, schema, noindex }: { title: string; description: string; schema?: object; noindex?: boolean }) {
   const { content } = useContent();
@@ -124,6 +125,9 @@ export default function Layout({ children }: { children: ReactNode }) {
                 {l.label}
               </Link>
             ))}
+            <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="header-call" aria-label={`Call ${site.phone}`}>
+              <Phone size={15} /> <span>{site.phone}</span>
+            </a>
             {ecom ? (
               <Link to="/cart" className="quote-btn" style={{ position: "relative" }}>
                 Cart
@@ -174,10 +178,24 @@ export default function Layout({ children }: { children: ReactNode }) {
                   <Phone size={16} style={{ color: "var(--gold)", flexShrink: 0 }} />
                   <span>{site.phone}</span>
                 </a>
-                <div style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}>
-                  <MapPin size={16} style={{ color: "var(--gold)", flexShrink: 0 }} />
-                  <span>PAN-India Reach</span>
-                </div>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  style={{ display: "flex", alignItems: "flex-start", gap: 11, fontSize: 14, lineHeight: 1.6 }}
+                >
+                  <MapPin size={16} style={{ color: "var(--gold)", flexShrink: 0, marginTop: 2 }} />
+                  <span>{site.address}<br /><span style={{ color: "var(--gold-light)", fontWeight: 700 }}>View on Google Maps ↗</span></span>
+                </a>
+                <a
+                  href={site.whatsapp || `https://wa.me/${site.phone.replace(/[^\d]/g, "")}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  style={{ display: "flex", alignItems: "center", gap: 11, fontSize: 14 }}
+                >
+                  <MessageCircle size={16} style={{ color: "var(--gold)", flexShrink: 0 }} />
+                  <span>WhatsApp us</span>
+                </a>
               </div>
               <Link to="/contact" className="btn btn-primary mt-16" style={{ fontSize: 13, padding: "11px 18px" }}>
                 Request a Quote <ArrowRight size={15} />
@@ -186,7 +204,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
           <div className="footer-bottom">
             <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
-              <span>© {new Date().getFullYear()} {site.name}. {footer.copyright}</span>
+              <span>© {new Date().getFullYear()} {footer.copyright}</span>
               <Link to="/privacy">{footer.privacy}</Link>
               <Link to="/terms">{footer.terms}</Link>
               <Link to="/cookies">{footer.cookies}</Link>
@@ -200,6 +218,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </footer>
       <ConsentBanner />
+      <QuickContact />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Check } from "lucide-react";
+import { Check, MapPinned } from "lucide-react";
 import { SEO } from "../components/Layout";
 import { useContent } from "../lib/content";
 
@@ -27,6 +27,7 @@ export default function Services() {
               <div style={{ padding: 28 }}>
                 <Link to={`/products#${p.id}`}><h3 style={{ fontSize: 21, color: "var(--green-deep)", marginBottom: 8 }}>{p.name}</h3></Link>
                 <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.7 }}>{p.description}</p>
+                <div className="card-meta"><MapPinned size={13} /> {p.availability} · {p.unit}</div>
                 <div className="feature-list mt-16">
                   {p.features.map((f) => <span className="feature-chip" key={f}><Check size={11} style={{ display: "inline", marginRight: 4 }} />{f}</span>)}
                 </div>

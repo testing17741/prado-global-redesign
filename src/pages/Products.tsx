@@ -1,4 +1,4 @@
-import { Check, ShoppingCart, Plus } from "lucide-react";
+import { Check, ShoppingCart, Plus, MapPinned } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SEO } from "../components/Layout";
 import { useContent } from "../lib/content";
@@ -59,6 +59,7 @@ export default function Products() {
                 <h3>{item.name}</h3>
                 <p style={{ color: "var(--gold)", fontWeight: 700, fontSize: 13 }}>{item.tagline}</p>
                 <p>{item.description}</p>
+                <div className="card-meta"><MapPinned size={13} /> {item.availability}</div>
                 <div className="feature-list">
                   {item.features.map((f) => <span className="feature-chip" key={f}><Check size={11} style={{ display: "inline", marginRight: 4 }} />{f}</span>)}
                 </div>
@@ -87,10 +88,10 @@ export default function Products() {
           <div className="center reveal"><div className="eyebrow">{p.specsTitle}</div><h2 className="section-title">Product comparison</h2><p className="section-sub" style={{ margin: "16px auto 0" }}>{p.specsSub}</p></div>
           <div className="card reveal mt-16" style={{ overflowX: "auto" }}>
             <table className="table">
-              <thead><tr><th>Product</th><th>Key detail</th><th>Best for</th><th>Availability</th></tr></thead>
+              <thead><tr><th>Product</th><th>Key detail</th><th>Best for</th><th>Supply network</th></tr></thead>
               <tbody>
                 {content.catalog.map((item) => (
-                  <tr key={item.id}><td style={{ fontWeight: 700 }}>{item.name}</td><td>{item.features.join(" · ")}</td><td>{item.category}</td><td>PAN-India</td></tr>
+                  <tr key={item.id}><td style={{ fontWeight: 700 }}>{item.name}</td><td>{item.features.join(" · ")}</td><td>{item.category}</td><td>{item.availability}</td></tr>
                 ))}
               </tbody>
             </table>

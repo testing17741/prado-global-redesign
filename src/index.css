@@ -196,8 +196,56 @@ button, input, textarea, select { font-family: inherit; }
 .center { text-align: center; }
 .mt-16 { margin-top: 16px; }
 .mt-24 { margin-top: 24px; }
-.map-pin { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid rgba(3,79,50,.1); border-radius: 30px; padding: 9px 15px; font-size: 13px; font-weight: 600; color: var(--green); margin: 5px; box-shadow: 0 4px 16px rgba(3,79,50,.05); }
+.map-pin { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid rgba(3,79,50,.1); border-radius: 30px; padding: 9px 15px; font-size: 13px; font-weight: 600; color: var(--green); margin: 5px; box-shadow: 0 4px 16px rgba(3,79,50,.05); transition: border-color .2s, box-shadow .2s, transform .2s; }
+a.map-pin:hover { border-color: var(--gold); box-shadow: 0 8px 22px rgba(3,79,50,.12); transform: translateY(-2px); }
 .cart-dot { position: absolute; top: -4px; right: -6px; background: var(--gold); color: #10201a; font-size: 10px; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; }
+
+/* ---------- contact + detail cards ---------- */
+.header-call { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--green); white-space: nowrap; }
+.header-call svg { color: var(--gold); }
+.header-call:hover { color: var(--gold); }
+
+.quick-contact { position: fixed; right: 22px; bottom: 22px; z-index: 120; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.qc-btn {
+  position: relative; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  box-shadow: 0 10px 28px rgba(1,35,24,.28); transition: transform .2s, box-shadow .2s;
+}
+.qc-btn:hover, .qc-btn:focus-visible { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 34px rgba(1,35,24,.34); outline: none; }
+.qc-wa { background: #25d366; }
+.qc-call { background: var(--green); }
+.qc-mail { background: var(--gold); color: #10201a; }
+.qc-label {
+  position: absolute; right: 62px; white-space: nowrap; background: var(--green-dark); color: #fff;
+  padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  opacity: 0; transform: translateX(6px); pointer-events: none; transition: opacity .2s, transform .2s;
+}
+.qc-btn:hover .qc-label, .qc-btn:focus-visible .qc-label { opacity: 1; transform: none; }
+
+.card-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--green); background: rgba(3,79,50,.06); padding: 5px 10px; border-radius: 20px; margin: 4px 0 10px; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.map-link { display: inline-flex; align-items: center; gap: 7px; color: var(--gold); font-weight: 700; font-size: 13px; line-height: 1.5; word-break: break-word; }
+.map-link:hover { color: var(--gold-light); }
+.contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+.hq-card { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 34px; }
+.hq-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; flex-shrink: 0; }
+
+.founder-card { padding: 32px; }
+.founder-photo-wrap { width: 112px; height: 112px; margin: 0 auto 16px; border-radius: 50%; padding: 4px; border: 2px solid var(--gold); overflow: hidden; }
+.founder-photo-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 22%; }
+.founder-chip { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--green); background: rgba(211,165,66,.16); padding: 5px 10px; border-radius: 20px; margin-bottom: 12px; }
+
+.plant-card { padding: 26px; }
+.plant-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.plant-top .feature-icon { margin: 0; width: 44px; height: 44px; }
+.plant-no { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
+.plant-card h3 { font-size: 20px; color: var(--green-deep); margin-top: 14px; }
+.plant-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+.region-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.region-count { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); background: rgba(211,165,66,.14); padding: 5px 10px; border-radius: 20px; white-space: nowrap; }
+.city-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.city-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--green); background: rgba(3,79,50,.05); border: 1px solid rgba(3,79,50,.08); padding: 6px 10px; border-radius: 8px; }
 
 @media (max-width: 900px) {
   .nav { display: none; }
@@ -213,6 +261,13 @@ button, input, textarea, select { font-family: inherit; }
   .hero-stat strong { font-size: 30px; }
   .form-card { padding: 24px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .header-call span { display: none; }
+  .hq-card { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px; }
+  .hq-actions { flex-direction: row; flex-wrap: wrap; }
+  .quick-contact { right: 14px; bottom: 14px; gap: 8px; }
+  .qc-btn { width: 46px; height: 46px; }
+  .qc-label { display: none; }
+  .plant-card { padding: 22px; }
   .admin-side { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; height: 100vh; height: 100dvh; transform: translateX(-100%); transition: transform .25s ease; z-index: 120; overscroll-behavior: contain; }
   .admin-side.open { transform: none; }
   .admin-close, .admin-menu-btn { display: block; }

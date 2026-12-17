@@ -43,7 +43,7 @@ export default function LeadForm({ compact = false }: { compact?: boolean }) {
       <div className="grid-2" style={{ gap: compact ? 14 : 18 }}>
         <div className="field"><label>Full Name *</label><input required placeholder="Your name" value={form.name} onChange={(e) => update("name", e.target.value)} /></div>
         <div className="field"><label>Email Address *</label><input required type="email" placeholder="you@company.com" value={form.email} onChange={(e) => update("email", e.target.value)} /></div>
-        <div className="field"><label>Phone Number *</label><input required placeholder="+91 98765 43210" value={form.phone} onChange={(e) => update("phone", e.target.value)} /></div>
+        <div className="field"><label>Phone Number *</label><input required placeholder="+91 77770 63593" value={form.phone} onChange={(e) => update("phone", e.target.value)} /></div>
         <div className="field"><label>Company (optional)</label><input placeholder="Company name" value={form.company} onChange={(e) => update("company", e.target.value)} /></div>
       </div>
       <div className="field">
